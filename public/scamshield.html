@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScamShield - Guardian Suite</title>
+  <link rel="icon" type="image/svg+xml" href="assets/guardian-suite-mark-small.svg">
+  <script src="js/shell/theme-early.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <!-- TODO(ADR-0002, Cipher): CSP and security headers are not set. Do not add a CSP meta tag or inline scripts/styles
+       until ADR-0002 is decided; these pages use no inline script or style and no remote asset. -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Header mark: Sable assets/guardian-suite-mark-*.svg inlined (visual spec 13.2/13.3); colours come from tokens. Decorative; the link name is "Guardian Suite, home". -->
+      <a class="brand" href="index.html" aria-label="Guardian Suite, home"><svg class="logo-mark" viewBox="0 0 100 120" width="27" height="32" fill="none" aria-hidden="true" focusable="false"><path class="logo-plate" d="M50 12.6 89 24V52H68V64H89C89 82 72 96 50 107 28 96 11.6 80 11.6 58V24Z"/><path class="logo-ring" d="M50 0 100 16.4V42.4H89V24L50 12.6 11.6 24V58C11.6 80 28 96 50 107 72 96 89 82 89 64H68V52H100V58C100 85 78 105 50 120 22 105 0 85 0 58V16.4Z"/><path class="logo-g" d="M53.02 43.98A17 17 0 1 0 58 56M62 56H43"/></svg><span>Guardian Suite</span></a>
+      <nav aria-label="Main" class="primary-nav">
+        <ul>
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="assessments.html">My assessments</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+          <li class="appearance" id="appearance-item" hidden>
+            <label for="appearance">Appearance</label>
+            <span class="select-wrap"><span class="appearance-icon" aria-hidden="true"><svg class="glyph icon-sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 4.2V1.6M12 19.8V22.4M19.8 12H22.4M4.2 12H1.6M17.52 6.48 19.35 4.65M17.52 17.52 19.35 19.35M6.48 17.52 4.65 19.35M6.48 6.48 4.65 4.65"/></svg><svg class="glyph icon-moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4A9 9 0 0 0 20 14.5Z"/></svg><svg class="glyph icon-device" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5A8.5 8.5 0 0 0 12 20.5Z" fill="currentColor"/></svg></span><select id="appearance">
+              <option value="system">Match my device</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select></span>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container flow">
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <ol>
+          <li><a href="index.html">Home</a><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></li>
+          <li aria-current="page">ScamShield</li>
+        </ol>
+      </nav>
+      <div class="page-title"><span class="icon-tile"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 8v4"/><path d="M12 15.5h.01"/></svg></span><h1>ScamShield</h1></div>
+
+      <noscript>
+        <div class="notice"><div><p>ScamShield needs JavaScript to read images. Please turn it on and reload the page.</p></div></div>
+      </noscript>
+      <div id="unsupported" class="notice" hidden><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg><div><p>This browser may not support the tools ScamShield needs. Try a current version of your browser.</p></div></div>
+
+      <div id="stages">
+        <!-- Stage 1: Upload -->
+        <section id="stage-upload" class="stage" aria-labelledby="h-upload">
+          <h2 id="h-upload" tabindex="-1">Something feel suspicious?</h2>
+          <div id="dropzone" class="dropzone">
+            <svg class="glyph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+            <p id="zone-text" class="zone-text">Upload a screenshot of a message, email or other image. We'll look for common warning signs and help you decide what to do next.</p>
+            <div class="btn-row">
+              <input id="file-input" class="file-input" type="file" aria-describedby="upload-limits upload-message">
+              <label class="btn" for="file-input"><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg>Choose an image</label>
+              <button type="button" id="sample-btn" class="btn btn-secondary">Try a practice example</button>
+            </div>
+            <p id="upload-limits" class="meta"></p>
+            <p class="meta">After you choose an image you'll see a preview. Nothing is checked until you say so.</p>
+          </div>
+          <div id="upload-message" class="upload-message"></div>
+          <!-- P1a: approved (D4, 2026-11-25). P1b (where processing happens) is HELD and not shown. No lock icon. -->
+          <p id="p1a" class="meta" data-wording="approved-d4"></p>
+        </section>
+
+        <!-- Stage 2: Preview -->
+        <section id="stage-preview" class="stage" aria-labelledby="h-preview" hidden>
+          <h2 id="h-preview" tabindex="-1">Check your image</h2>
+          <div class="preview-layout">
+            <div class="frame">
+              <img id="preview-img" alt="">
+              <p id="preview-loading" class="meta" hidden>Loading image</p>
+            </div>
+            <div>
+              <dl id="file-facts" class="file-facts"></dl>
+              <div id="preview-error"></div>
+              <div class="btn-row">
+                <button type="button" id="check-btn" class="btn btn-block-narrow">Check this image</button>
+                <button type="button" id="replace-btn" class="btn btn-secondary btn-block-narrow">Choose a different image</button>
+                <button type="button" id="remove-btn" class="btn btn-tertiary btn-block-narrow">Remove image</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stage 3: Processing. Real pipeline events only; no percentage, no time estimate, no animation. -->
+        <section id="stage-processing" class="stage" aria-labelledby="h-processing" hidden>
+          <h2 id="h-processing" tabindex="-1">Checking your image</h2>
+          <p class="lead">This can take a moment.</p>
+          <div class="processing-layout">
+            <div class="frame"><img id="processing-img" alt=""></div>
+            <div>
+              <ol id="steps" class="steps" aria-label="Steps"></ol>
+              <p id="still-working" class="status-line" hidden><svg class="glyph" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></svg><span>Still working. You can stop at any time.</span></p>
+              <p><button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stage 4: Error (the run could not produce a result) -->
+        <section id="stage-error" class="stage" aria-labelledby="h-error" hidden>
+          <div class="error-box"><svg class="glyph glyph-lg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg><div>
+            <h2 id="h-error" tabindex="-1">We couldn't check this image</h2>
+            <p id="error-what"></p>
+            <p id="error-next"></p>
+            <div class="btn-row">
+              <button type="button" id="retry-btn" class="btn">Try again</button>
+              <button type="button" id="error-choose-btn" class="btn btn-secondary">Choose a different image</button>
+            </div>
+            <p id="error-code" class="error-code"></p>
+          </div></div>
+        </section>
+
+        <!-- Stage 5: Results (built by js/ui/render.js) -->
+        <section id="stage-results" class="stage" hidden>
+          <div id="results-root"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><svg class="logo-mark" viewBox="0 0 100 120" width="20" height="24" fill="none" aria-hidden="true" focusable="false"><path class="logo-plate" d="M50 12.6 89 24V52H68V64H89C89 82 72 96 50 107 28 96 11.6 80 11.6 58V24Z"/><path class="logo-ring" d="M50 0 100 16.4V42.4H89V24L50 12.6 11.6 24V58C11.6 80 28 96 50 107 72 96 89 82 89 64H68V52H100V58C100 85 78 105 50 120 22 105 0 85 0 58V16.4Z"/><path class="logo-g" d="M53.02 43.98A17 17 0 1 0 58 56M62 56H43"/></svg><span>Guardian Suite</span></span>
+      <ul class="footer-links">
+        <li><a id="footer-how" href="how-it-works.html">How it works</a></li>
+        <li><a id="footer-resources" href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div id="live-polite" class="visually-hidden" role="status"></div>
+  <div id="live-alert" class="visually-hidden" role="alert"></div>
+  <dialog id="save-dialog" aria-labelledby="save-title">
+    <h2 id="save-title" tabindex="-1" data-wording="approved-d4">Save this assessment?</h2>
+    <!-- The Save notice (P3) is built from js/ui/copy.js. Each part carries data-wording="approved-d4"; P3-where2 carries "conditional-d4" (conditionally approved; verification pending, Forge). -->
+    <div id="save-body"></div>
+    <div id="save-error" class="error-box" role="alert" hidden></div>
+    <div class="btn-row">
+      <button type="button" id="save-cancel" class="btn btn-secondary">Cancel</button>
+      <button type="button" id="save-confirm" class="btn">Save locally</button>
+    </div>
+  </dialog>
+  <script type="module" src="js/shell/shell.js"></script>
+  <script type="module" src="js/scamshield.js"></script>
+</body>
+</html>

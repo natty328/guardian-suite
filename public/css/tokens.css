@@ -1,0 +1,141 @@
+/* Guardian Suite design tokens: Warm & Wise (owner: Sage; values from docs/design/ui/warm-and-wise-visual-spec.md section 3).
+   System fonts only. No remote assets. Contrast ratios in the spec were computed by hand and are NOT yet measured by
+   a tool (Forge recomputes them). Nothing here claims WCAG conformance; it targets WCAG 2.2 AA.
+
+   Theme: the page follows the device (prefers-color-scheme) unless the person chose Light or Dark. The choice is applied
+   by js/shell/shell.js as <html data-theme="light|dark">; "Match my device" removes the attribute. */
+
+:root {
+  color-scheme: light;
+
+  --gs-bg-page: #FAF8F5;
+  --gs-bg-surface: #FFFFFF;
+  --gs-bg-brand-subtle: #E8F3ED;
+  --gs-bg-brand-muted: #D3EADD;
+  --gs-bg-neutral: #ECEFED;
+  --gs-bg-badge: #ECEFED;
+
+  --gs-text: #1E201E;
+  --gs-text-2: #4B544F;
+  --gs-text-brand: #1B4D3E;
+  --gs-text-on-brand: #FFFFFF;
+
+  --gs-brand-fill: #1B4D3E;
+  --gs-brand-hover: #153E32;
+  --gs-brand-pressed: #10322A;
+  --gs-mint: #A8D9C2;
+
+  --gs-border-subtle: #CBD5CF;
+  --gs-border-strong: #6B7770;
+  --gs-focus: #1B4D3E;
+
+  --gs-strong-fg: #8E2F22;
+  --gs-strong-bg: #FBE9E5;
+  --gs-worth-fg: #6B4A00;
+  --gs-worth-bg: #FBF0D9;
+  --gs-neutral-fg: #4B544F;
+  --gs-neutral-bg: #ECEFED;
+  --gs-destructive-fill: #8E2F22;
+  --gs-destructive-text: #FFFFFF;
+
+  --gs-logo-ring: #1B4D3E;
+  --gs-logo-plate: #D3EADD;
+  --gs-logo-g: #1B4D3E;
+
+  --gs-overlay: rgba(30, 32, 30, .55);
+  --gs-shadow-2: 0 8px 24px rgba(30, 32, 30, .12);
+
+  --gs-font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gs-mono: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --gs-r-sm: 6px;
+  --gs-r-md: 12px;
+  --gs-r-lg: 16px;
+  --gs-r-xl: 24px;
+  --gs-r-pill: 999px;
+
+  --gs-dur-fast: 120ms;
+  --gs-ease: cubic-bezier(.2, 0, 0, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --gs-bg-page: #121417;
+  --gs-bg-surface: #1A1E22;
+  --gs-bg-brand-subtle: #23372F;
+  --gs-bg-brand-muted: #23372F;
+  --gs-bg-neutral: #222926;
+  --gs-bg-badge: #2C3531;
+
+  --gs-text: #EDF1EE;
+  --gs-text-2: #B7C2BB;
+  --gs-text-brand: #A8D9C2;
+  --gs-text-on-brand: #121417;
+
+  --gs-brand-fill: #A8D9C2;
+  --gs-brand-hover: #BCE5D0;
+  --gs-brand-pressed: #94C9AF;
+
+  --gs-border-subtle: #34403A;
+  --gs-border-strong: #7E8C84;
+  --gs-focus: #A8D9C2;
+
+  --gs-strong-fg: #F4B9AD;
+  --gs-strong-bg: #3A1E1A;
+  --gs-worth-fg: #EFD08F;
+  --gs-worth-bg: #35290F;
+  --gs-neutral-fg: #B7C2BB;
+  --gs-neutral-bg: #222926;
+  --gs-destructive-fill: #F4B9AD;
+  --gs-destructive-text: #121417;
+
+  --gs-logo-ring: #EDF1EE;
+  --gs-logo-plate: #23372F;
+  --gs-logo-g: #A8D9C2;
+
+  --gs-overlay: rgba(0, 0, 0, .65);
+  --gs-shadow-2: 0 8px 24px rgba(0, 0, 0, .5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --gs-bg-page: #121417;
+    --gs-bg-surface: #1A1E22;
+    --gs-bg-brand-subtle: #23372F;
+    --gs-bg-brand-muted: #23372F;
+    --gs-bg-neutral: #222926;
+    --gs-bg-badge: #2C3531;
+
+    --gs-text: #EDF1EE;
+    --gs-text-2: #B7C2BB;
+    --gs-text-brand: #A8D9C2;
+    --gs-text-on-brand: #121417;
+
+    --gs-brand-fill: #A8D9C2;
+    --gs-brand-hover: #BCE5D0;
+    --gs-brand-pressed: #94C9AF;
+
+    --gs-border-subtle: #34403A;
+    --gs-border-strong: #7E8C84;
+    --gs-focus: #A8D9C2;
+
+    --gs-strong-fg: #F4B9AD;
+    --gs-strong-bg: #3A1E1A;
+    --gs-worth-fg: #EFD08F;
+    --gs-worth-bg: #35290F;
+    --gs-neutral-fg: #B7C2BB;
+    --gs-neutral-bg: #222926;
+    --gs-destructive-fill: #F4B9AD;
+    --gs-destructive-text: #121417;
+
+    --gs-logo-ring: #EDF1EE;
+    --gs-logo-plate: #23372F;
+    --gs-logo-g: #A8D9C2;
+
+    --gs-overlay: rgba(0, 0, 0, .65);
+    --gs-shadow-2: 0 8px 24px rgba(0, 0, 0, .5);
+  }
+}

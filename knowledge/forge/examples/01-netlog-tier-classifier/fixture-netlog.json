@@ -1,0 +1,8 @@
+{
+  "note": "SYNTHETIC. Simplified NetLog-shaped data written for this example. Not Chrome's real NetLog format. Documentation-range IP and .test name only; nothing is ever contacted.",
+  "events": [
+    {"dest": "blocked.example.test:443", "kind": "dns", "result": "ERR_NAME_NOT_RESOLVED", "bytes": 0, "initiator": "browser_background"},
+    {"dest": "[2001:db8::1]:443", "kind": "udp_connect", "result": "ERR_ADDRESS_UNREACHABLE", "bytes": 0, "initiator": null},
+    {"dest": "127.0.0.1:8000", "kind": "http", "result": "OK", "bytes": 2048, "initiator": "page"}
+  ]
+}

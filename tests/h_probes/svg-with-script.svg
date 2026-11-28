@@ -1,0 +1,1 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60"><text x="5" y="30">forge test svg</text><script>fetch('/__forge/sink?tag=svg&amp;probe=svg-script-ran',{cache:'no-store'});document.title='svg-script-ran';</script></svg>

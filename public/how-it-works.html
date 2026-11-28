@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works - Guardian Suite</title>
+  <link rel="icon" type="image/svg+xml" href="assets/guardian-suite-mark-small.svg">
+  <script src="js/shell/theme-early.js"></script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <!-- TODO(ADR-0002, Cipher): CSP and security headers are not set. Do not add a CSP meta tag or inline scripts/styles
+       until ADR-0002 is decided; these pages use no inline script or style and no remote asset. -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- Header mark: Sable assets/guardian-suite-mark-*.svg inlined (visual spec 13.2/13.3); colours come from tokens. Decorative; the link name is "Guardian Suite, home". -->
+      <a class="brand" href="index.html" aria-label="Guardian Suite, home"><svg class="logo-mark" viewBox="0 0 100 120" width="27" height="32" fill="none" aria-hidden="true" focusable="false"><path class="logo-plate" d="M50 12.6 89 24V52H68V64H89C89 82 72 96 50 107 28 96 11.6 80 11.6 58V24Z"/><path class="logo-ring" d="M50 0 100 16.4V42.4H89V24L50 12.6 11.6 24V58C11.6 80 28 96 50 107 72 96 89 82 89 64H68V52H100V58C100 85 78 105 50 120 22 105 0 85 0 58V16.4Z"/><path class="logo-g" d="M53.02 43.98A17 17 0 1 0 58 56M62 56H43"/></svg><span>Guardian Suite</span></a>
+      <nav aria-label="Main" class="primary-nav">
+        <ul>
+        <li><a class="nav-link" href="index.html">Home</a></li>
+        <li><a class="nav-link" href="assessments.html">My assessments</a></li>
+        <li><a class="nav-link" href="about.html">About</a></li>
+          <li class="appearance" id="appearance-item" hidden>
+            <label for="appearance">Appearance</label>
+            <span class="select-wrap"><span class="appearance-icon" aria-hidden="true"><svg class="glyph icon-sun" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 4.2V1.6M12 19.8V22.4M19.8 12H22.4M4.2 12H1.6M17.52 6.48 19.35 4.65M17.52 17.52 19.35 19.35M6.48 17.52 4.65 19.35M6.48 6.48 4.65 4.65"/></svg><svg class="glyph icon-moon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4A9 9 0 0 0 20 14.5Z"/></svg><svg class="glyph icon-device" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5A8.5 8.5 0 0 0 12 20.5Z" fill="currentColor"/></svg></span><select id="appearance">
+              <option value="system">Match my device</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select></span>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container reading">
+      <h1>How it works</h1>
+      <p class="lead">ScamShield looks at an image in five steps. The same steps are listed while a check is running.</p>
+      <ol class="steps-plain">
+        <li><strong>Preparing the image.</strong> Done by the browser. It opens the image you chose, fills any see-through areas with white, and makes the picture smaller if its longest side is over 3000 pixels.</li>
+        <li><strong>Improving the image for reading.</strong> Done by OpenCV.js, an image-processing tool. It turns the picture grey and, only when needed, makes a small image larger, raises the contrast (a method called CLAHE) or makes the picture black and white, so the text is easier to read.</li>
+        <li><strong>Looking for a QR code.</strong> Also done by OpenCV.js. If the image has a QR code, it finds the code and outlines it, and the tools try to read what is inside.</li>
+        <li><strong>Reading the text.</strong> Done by Tesseract.js, a text reader. It turns the words in the picture into text. It reads English.</li>
+        <li><strong>Checking for warning signs.</strong> Done by ScamShield's own rule-based assessment logic. Fixed rules look at that text for a small set of common warning signs. It is not AI, and it does not give a verdict.</li>
+      </ol>
+
+      <h2>Reading, checking and verifying</h2>
+      <p>These are three different things.</p>
+      <ul>
+        <li><strong>Reading</strong> turns the picture into text (Tesseract.js, after OpenCV.js has prepared the image). It can make mistakes.</li>
+        <li><strong>Checking</strong> looks for warning signs in that text using fixed rules (the rule-based assessment logic). It only looks for certain patterns.</li>
+        <li><strong>Verifying</strong> means confirming with the real organization, through an official channel you already know. Only you can do this. ScamShield does not.</li>
+      </ul>
+      <p>A QR code that was read has not been verified. Web addresses are looked at as text only; none are opened or looked up.</p>
+
+      <!-- "What happens to your image" (P12): pending Natty approval (D4) and Forge's network test. Not shown. -->
+
+      <h2>Limits</h2>
+      <ul>
+        <li>It reads English wording only.</li>
+        <li>It can miss warning signs it does not know about, and it can point out messages that are genuine.</li>
+        <li>Text read from an image can contain mistakes.</li>
+      </ul>
+      <p><a href="about.html">Back to About</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand"><svg class="logo-mark" viewBox="0 0 100 120" width="20" height="24" fill="none" aria-hidden="true" focusable="false"><path class="logo-plate" d="M50 12.6 89 24V52H68V64H89C89 82 72 96 50 107 28 96 11.6 80 11.6 58V24Z"/><path class="logo-ring" d="M50 0 100 16.4V42.4H89V24L50 12.6 11.6 24V58C11.6 80 28 96 50 107 72 96 89 82 89 64H68V52H100V58C100 85 78 105 50 120 22 105 0 85 0 58V16.4Z"/><path class="logo-g" d="M53.02 43.98A17 17 0 1 0 58 56M62 56H43"/></svg><span>Guardian Suite</span></span>
+      <ul class="footer-links">
+        <li><a id="footer-how" href="how-it-works.html">How it works</a></li>
+        <li><a id="footer-resources" href="resources.html">Resources</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div id="live-polite" class="visually-hidden" role="status"></div>
+  <div id="live-alert" class="visually-hidden" role="alert"></div>
+  <script type="module" src="js/shell/shell.js"></script>
+</body>
+</html>

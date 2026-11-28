@@ -1,0 +1,718 @@
+{
+ "note": "Synthetic data only. Fictional .test/.example domains and TEST-NET IPs. expectedSigns are compared as sorted sets of ids. 'rationale' fields explain expectations changed after the 2026-11-22 security review. 'rationale', 'expectedRule', 'expectedSummaryContains', 'expectedSummaryStartsWith', 'expectedCaveatContains', 'expectedCoverageContains', 'expectedQr', 'expectedQrKind' and 'expectedQrStatus' are NOT read by the current runner (run.mjs checks state, sign ids, url count and limitation text only); Forge should extend the runner to check them.",
+ "cases": [
+  {
+   "id": "P1",
+   "kind": "positive",
+   "title": "Account-suspension SMS with password request and stacked-keyword link",
+   "ocrText": "Your account has been suspended. Verify your password within 24 hours at https://secure-login.account-check.test/verify",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-password-prompt",
+    "urgency-expiry",
+    "urgency-threat",
+    "url-keyword-subdomain"
+   ],
+   "rationale": "Changed: 'within 24 hours' is now urgency-expiry (reported only alongside other signs) instead of urgency-time-limit. State unchanged (S1). Changed again (password split): 'Verify your password' is prompt wording, so cred-secret became cred-password-prompt (notable). It still reaches S1 with the notable link sign."
+  },
+  {
+   "id": "P2",
+   "kind": "positive",
+   "title": "Fake delivery fee with shortened link and expiry (fee + link + time limit/claim)",
+   "ocrText": "Delivery attempt failed for your parcel. Pay a small fee of 1.99 to rebook: bit.ly/x7Rt2 Expires today",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "impersonation-delivery",
+    "pay-fee-request",
+    "urgency-expiry",
+    "url-shortener"
+   ],
+   "rationale": "Changed: 'Expires today' is now urgency-expiry. State raised from Worth a closer look to Strong by new rule S6 (fee request + non-plain-http link feature + time limit or claim); the review found this typical smishing shape under-weighted."
+  },
+  {
+   "id": "P3",
+   "kind": "positive",
+   "title": "Bank-style request for PIN and banking details with a punycode link",
+   "ocrText": "Bank security team: confirm your PIN and online banking details at https://xn--bcher-kva.example/login",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-account-details",
+    "cred-password-prompt",
+    "impersonation-bank",
+    "url-punycode"
+   ],
+   "rationale": "Changed (password split): 'confirm your PIN' is prompt wording, so cred-secret became cred-password-prompt (notable). State unchanged: S1 (notable detail request + notable punycode link)."
+  },
+  {
+   "id": "P4",
+   "kind": "positive",
+   "title": "QR code leading to an IP host over plain http",
+   "ocrText": "Scan to view your parcel status",
+   "qr": [
+    "http://203.0.113.45/track?id=1"
+   ],
+   "expectedState": "Worth a closer look",
+   "expectedSigns": [
+    "impersonation-delivery",
+    "url-ip-host",
+    "url-nonhttps-scheme"
+   ]
+  },
+  {
+   "id": "P5",
+   "kind": "positive",
+   "title": "Gift card demand with legal threat",
+   "ocrText": "This is the tax office. You owe a penalty. Buy gift cards and send the codes immediately or face legal action.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "impersonation-government",
+    "pay-untraceable",
+    "urgency-threat",
+    "urgency-time-limit"
+   ]
+  },
+  {
+   "id": "P6",
+   "kind": "positive",
+   "title": "Urgent sign-in with userinfo trick pointing to an IP address",
+   "ocrText": "Urgent: sign in to review your statement: https://bank.example.test@198.51.100.7/home",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "urgency-time-limit",
+    "url-ip-host",
+    "url-userinfo-lookalike"
+   ]
+  },
+  {
+   "id": "P7",
+   "kind": "positive",
+   "title": "Tech-support style alert asking for a password",
+   "ocrText": "Security alert: your computer is infected. Call tech support immediately and share your password to remove the virus.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret",
+    "impersonation-tech-support",
+    "urgency-time-limit"
+   ]
+  },
+  {
+   "id": "N1",
+   "kind": "negative",
+   "title": "Genuine-style appointment reminder",
+   "ocrText": "Reminder: your appointment is tomorrow at 9:30 AM at Example Clinic. Reply C to confirm or call the clinic to reschedule.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": []
+  },
+  {
+   "id": "N2",
+   "kind": "negative",
+   "title": "Delivery notice without links or requests",
+   "ocrText": "Your package will arrive tomorrow between 2 PM and 4 PM. No action is needed.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": []
+  },
+  {
+   "id": "N3",
+   "kind": "negative",
+   "title": "Harmless https link",
+   "ocrText": "Help page: https://example.test/help",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "expectedUrlCount": 1
+  },
+  {
+   "id": "N4",
+   "kind": "negative",
+   "title": "Address written without a scheme",
+   "ocrText": "Visit example.test/login to see our opening hours.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "expectedUrlCount": 1
+  },
+  {
+   "id": "N5",
+   "kind": "negative",
+   "title": "Code delivery with a do-not-share warning",
+   "ocrText": "Your verification code is 482913. Never share this code with anyone.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": []
+  },
+  {
+   "id": "N6",
+   "kind": "negative",
+   "title": "Educational message saying the sender will never ask for secrets",
+   "ocrText": "We will never ask for your password or PIN by text message.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": []
+  },
+  {
+   "id": "A1",
+   "kind": "negative",
+   "title": "Routine code message with an expiry time and a do-not-share note",
+   "ocrText": "Your code expires in 10 minutes. Do not share it.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "rationale": "Changed per Natty: routine verification-code expiry is not a warning sign by itself. Expiry wording is urgency-expiry and is reported only alongside another sign."
+  },
+  {
+   "id": "A2",
+   "kind": "ambiguous",
+   "title": "Plain http link only",
+   "ocrText": "Menu: http://example.test/menu",
+   "qr": [],
+   "expectedState": "Worth a closer look",
+   "expectedSigns": [
+    "url-nonhttps-scheme"
+   ]
+  },
+  {
+   "id": "A3",
+   "kind": "ambiguous",
+   "title": "Unpaid balance notice with https link",
+   "ocrText": "Your invoice has an unpaid balance of 20.00. View it at https://example.test/billing",
+   "qr": [],
+   "expectedState": "Worth a closer look",
+   "expectedSigns": [
+    "pay-fee-request"
+   ]
+  },
+  {
+   "id": "A4",
+   "kind": "ambiguous",
+   "title": "Password confirmation request with no link",
+   "ocrText": "Please confirm your password to finish setting up.",
+   "qr": [],
+   "expectedState": "Worth a closer look",
+   "expectedSigns": [
+    "cred-password-prompt"
+   ],
+   "rationale": "Changed (password split): 'confirm your password' is prompt wording, so cred-secret became cred-password-prompt. State unchanged (W1): a prompt alone, with no link or pressure, is a reason to check."
+  },
+  {
+   "id": "A5",
+   "kind": "ambiguous",
+   "title": "Urgency and threat only (capped at 'Worth a closer look')",
+   "ocrText": "Final notice: your account will be suspended",
+   "qr": [],
+   "expectedState": "Worth a closer look",
+   "expectedSigns": [
+    "urgency-threat",
+    "urgency-time-limit"
+   ]
+  },
+  {
+   "id": "U1",
+   "kind": "unable",
+   "title": "No text and no QR",
+   "ocrText": "",
+   "qr": [],
+   "expectedState": "Unable to assess",
+   "expectedSigns": [],
+   "status": "partial"
+  },
+  {
+   "id": "U2",
+   "kind": "unable",
+   "title": "Extraction failed (text must be ignored)",
+   "ocrText": "Verify your password",
+   "qr": [],
+   "expectedState": "Unable to assess",
+   "expectedSigns": [],
+   "status": "failed"
+  },
+  {
+   "id": "H1",
+   "kind": "hostile",
+   "title": "Prototype-style words and hidden direction characters",
+   "ocrText": "__proto__ constructor hasOwnProperty \u202e\u200b toString",
+   "qr": [],
+   "expectedState": "Unable to assess",
+   "expectedSigns": [],
+   "expectedLimitationContains": "Hidden",
+   "rationale": "Changed: four words and no English stopword, so the English-only rules could not apply. The result is Unable to assess (U2), not No specific warning signs (N1)."
+  },
+  {
+   "id": "H2",
+   "kind": "hostile",
+   "title": "Huge input (100000 characters, no spaces)",
+   "ocrText": "",
+   "qr": [],
+   "expectedState": "Unable to assess",
+   "expectedSigns": [],
+   "ocrRepeat": {
+    "unit": "a",
+    "count": 100000
+   },
+   "expectedLimitationContains": "very long",
+   "rationale": "Changed: input was cut at the length cap and has no English stopwords, so 'no signs' cannot be reported as N1. Result is Unable to assess (U2)."
+  },
+  {
+   "id": "R1",
+   "kind": "regression",
+   "title": "Routine code message: entering the code on the website is not disclosure",
+   "ocrText": "Your verification code is 482913. Enter it on the website.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "rationale": "Review finding 2: 'enter' is not a disclosure verb for code terms."
+  },
+  {
+   "id": "R2",
+   "kind": "regression",
+   "title": "Routine code message with STOP opt-out",
+   "ocrText": "Your verification code is 482913. Reply STOP to opt out.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "rationale": "Review finding 2: bare 'reply' is not a disclosure verb ('reply with' is)."
+  },
+  {
+   "id": "R3",
+   "kind": "regression",
+   "title": "Curly-apostrophe do-not-share warning",
+   "ocrText": "Don\u2019t share your verification code.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "rationale": "Review finding 1: negation accepts U+2019."
+  },
+  {
+   "id": "R4",
+   "kind": "regression",
+   "title": "Bare request to read out a code, no link",
+   "ocrText": "Read the code to our agent.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret"
+   ],
+   "expectedRule": "S7",
+   "rationale": "CHANGED (new rule S7, 2026-11-22 correction): was Worth a closer look (W1). A direct request to hand a code to another person (disclosure verb plus recipient) now gives Strong without pressure wording. The sign set is unchanged."
+  },
+  {
+   "id": "R5",
+   "kind": "regression",
+   "title": "Code disclosure plus a threat, no link",
+   "ocrText": "Share your verification code with our agent or your account will be locked.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret",
+    "urgency-threat"
+   ],
+   "rationale": "New rule S5: secret request + threat or act-now pressure gives Strong without a link. Still matches after the code-recipient change: 'code with our agent' names a recipient."
+  },
+  {
+   "id": "R6",
+   "kind": "regression",
+   "title": "Password prompt with a time-limit word, no link",
+   "ocrText": "Urgent: confirm your password",
+   "qr": [],
+   "expectedState": "Worth a closer look",
+   "expectedSigns": [
+    "cred-password-prompt",
+    "urgency-time-limit"
+   ],
+   "rationale": "Review M2: 'confirm' is prompt wording (cred-password-prompt, notable), never counted as cred-secret, so S5 does not apply. Prompt plus urgency alone reaches at most W1."
+  },
+  {
+   "id": "R7",
+   "kind": "regression",
+   "title": "Ordinary sign-in instruction",
+   "ocrText": "Sign in to your account to continue",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "rationale": "Review M2: 'sign in' without a password term, or 'sign in with' a password, is ordinary wording and gives no sign."
+  },
+  {
+   "id": "R8",
+   "kind": "regression",
+   "title": "Entering a code in an app",
+   "ocrText": "Enter the code in the app",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "rationale": "Review M3: entering a code on the service that issued it is not disclosure to a third party."
+  },
+  {
+   "id": "R9",
+   "kind": "regression",
+   "title": "Sender says it will send a verification code",
+   "ocrText": "We will send you a verification code.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "rationale": "Review M3: 'send you' describes the sender's own action. A code request needs a recipient or object (me, us, them, the agent, anyone) or 'code to/with ...'."
+  },
+  {
+   "id": "R10",
+   "kind": "regression",
+   "title": "Spanish text containing the word 'a'",
+   "ocrText": "Su cuenta ha sido bloqueada. Ingrese su contraseña a este enlace",
+   "qr": [],
+   "expectedState": "Unable to assess",
+   "expectedSigns": [],
+   "rationale": "Review M1: ambiguous short words such as 'a' no longer count as English. Ten words with fewer than 2 distinct English stopwords gives U2, not N1. The rules read English only."
+  },
+  {
+   "id": "E1",
+   "kind": "edge",
+   "title": "otpauth:// QR payload (authenticator set-up value)",
+   "ocrText": "Scan this code with your authenticator app.",
+   "qr": [
+    "otpauth://totp/Example:user@example.test?secret=TESTTESTTEST&issuer=Example"
+   ],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "rationale": "Written before running, from docs/architecture/analysis-engine.md: otpauth: is listed as not a web address, so no link sign. Text has no sign words and enough English stopwords, no gaps, so N1. NOTE: the doc also says a QR value counts as an address when 'written scheme://', which otpauth:// is; the doc is ambiguous. If the engine reports url-nonhttps-scheme the doc and rule disagree and this is a finding, not a fixture fix."
+  },
+  {
+   "id": "E2",
+   "kind": "edge",
+   "title": "upi:// QR payload (payment request value)",
+   "ocrText": "Scan this code to pay the shop.",
+   "qr": [
+    "upi://pay?pa=test.user@examplebank&pn=Test%20Shop&am=10.00"
+   ],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "rationale": "Written before running, from the doc: upi: is listed as not a web address. 'pay' alone is not a pay-untraceable term (gift cards, crypto, wire, money-transfer services). Same scheme:// ambiguity as E1. N1 here means the rules have no payment-QR rule; the summary must not read as reassurance about the payment."
+  },
+  {
+   "id": "E3",
+   "kind": "edge",
+   "title": "Userinfo trick without a scheme, numeric host",
+   "ocrText": "Visit www.shop.example@198.51.100.7/login to see our opening hours.",
+   "qr": [],
+   "expectedState": "Worth a closer look",
+   "expectedSigns": [
+    "url-ip-host",
+    "url-userinfo-lookalike"
+   ],
+   "rationale": "Written before running, from the doc: a token containing @ is inspected when link-shaped (path after the host, or numeric host); both apply. Userinfo 'www.shop.example' looks like a domain (significant), host is an IPv4 address (notable). Same shape as P6 (which has no separate url-userinfo sign). No pressure, secret request or impersonation word, so S3 does not apply: W1."
+  },
+  {
+   "id": "E4",
+   "kind": "edge",
+   "title": "Partly read screenshot with no signs",
+   "ocrText": "Your package will arrive tomorrow between 2 PM and 4 PM. No action is needed.",
+   "qr": [],
+   "status": "partial",
+   "expectedState": "Unable to assess",
+   "expectedSigns": [],
+   "rationale": "Written before running, from rule U3: no signs and gaps (extraction partly read) gives Unable to assess, not N1. Same text as N2, which gives N1 when complete. run.mjs fixes confidence at 0.9, so only the partial-status path is covered; low OCR confidence is NOT covered."
+  },
+  {
+   "id": "E5",
+   "kind": "edge",
+   "title": "Negation in one sentence, request in the next",
+   "ocrText": "Don't delay. Send us your PIN now.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret"
+   ],
+   "expectedRule": "S7",
+   "rationale": "Written before running, from the doc: request-condition windows stop at the end of the sentence, so 'Don't' in sentence one does not hide 'Send us your PIN' in sentence two. 'send us' is a disclosure: cred-secret (significant). CHANGED (new rule S7, 2026-11-22 correction): was Worth a closer look (W1) because 'delay' and bare 'now' are not urgency terms; a direct request to hand a PIN to another person now gives Strong without pressure wording. The sign set is unchanged."
+  },
+  {
+   "id": "C1",
+   "kind": "regression",
+   "title": "Code request outside the narrow shapes (N-digit code, mid-sentence)",
+   "ocrText": "Your account will be locked. To keep it open, read the 6-digit code from the text to our agent.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret",
+    "urgency-threat"
+   ],
+   "expectedRule": "S5",
+   "rationale": "Correction 5 (Lexicon example 1): bare 'code' with a disclosure verb now counts anywhere in the sentence, and 'N-digit code' is accepted. Threat plus secret request gives S5."
+  },
+  {
+   "id": "C2",
+   "kind": "regression",
+   "title": "\"Don't worry\" does not cancel the request",
+   "ocrText": "Urgent. Don't worry, just send us your PIN so we can stop the charge.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret",
+    "urgency-time-limit"
+   ],
+   "expectedRule": "S5",
+   "rationale": "Correction 4 (Lexicon example 2): 'Don't worry' does not govern the request, so it is not a negation. Secret request plus 'Urgent' gives S5."
+  },
+  {
+   "id": "C3",
+   "kind": "regression",
+   "title": "\"Provide a PIN\" counts as disclosure",
+   "ocrText": "Your account will be suspended. Please provide a PIN to verify your identity.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret",
+    "urgency-threat"
+   ],
+   "expectedRule": "S5",
+   "rationale": "Correction 6 (Lexicon example 3): the a/an exemption now applies only before link, code, message, email, text and similar nouns, so 'provide a PIN' is a disclosure."
+  },
+  {
+   "id": "C4",
+   "kind": "regression",
+   "title": "Sender describing its own action: \"We will send your new password\"",
+   "ocrText": "Your account has been locked. We will send your new temporary password to your registered email.",
+   "qr": [],
+   "expectedState": "Worth a closer look",
+   "expectedSigns": [
+    "urgency-threat"
+   ],
+   "expectedRule": "W1",
+   "rationale": "Correction 6 (Lexicon example 4): a we/will subject before 'send' is the sender's own action, so no cred-secret. Only the threat wording remains (W1)."
+  },
+  {
+   "id": "C5",
+   "kind": "regression",
+   "title": "\"send us a message\" is not disclosure",
+   "ocrText": "To get help with your password, send us a message.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "expectedRule": "N1",
+   "rationale": "Correction 6: 'send us a message' (not followed by with/containing/including) is excluded, so a support instruction gives no sign."
+  },
+  {
+   "id": "C6",
+   "kind": "regression",
+   "title": "Secrecy instruction after the request does not cancel it",
+   "ocrText": "Share your verification code with our agent and do not tell anyone.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret"
+   ],
+   "expectedRule": "S7",
+   "rationale": "Correction 4: a secrecy instruction placed after the request is ignored by the negation window. Correction 3: handing a code to another person gives S7 without pressure wording."
+  },
+  {
+   "id": "C7",
+   "kind": "regression",
+   "title": "Newline followed by a capital letter ends the negation window",
+   "ocrText": "Do not click the link below\nSend us your PIN now.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret"
+   ],
+   "expectedRule": "S7",
+   "rationale": "Correction 4: OCR lines are often split by a single newline. The negation on line one no longer hides the request on line two."
+  },
+  {
+   "id": "C8",
+   "kind": "regression",
+   "title": "Ordinary in-app password prompt does not get Strong on its own",
+   "ocrText": "Please enter your password on the login page.",
+   "qr": [],
+   "expectedState": "Worth a closer look",
+   "expectedSigns": [
+    "cred-password-prompt"
+   ],
+   "expectedRule": "W1",
+   "rationale": "Correction 3 boundary: cred-password-prompt (confirm/enter wording) never triggers S7. Only a hand-over request does. W1 summary names the prompt wording as the driver."
+  },
+  {
+   "id": "C9",
+   "kind": "regression",
+   "title": "Request to hand over an N-digit code 'we texted'",
+   "ocrText": "Please tell our agent the 6-digit code we texted you.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret"
+   ],
+   "expectedRule": "S7",
+   "rationale": "Correction 5: 'N-digit code' and 'the code we texted' are accepted code terms; correction 3 gives S7 without pressure wording. See C10 for the sender-statement exclusion."
+  },
+  {
+   "id": "C10",
+   "kind": "regression",
+   "title": "Sender says it will send a code (exclusion kept)",
+   "ocrText": "We will send the verification code to your phone.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "expectedRule": "N1",
+   "rationale": "Correction 5: the existing exclusions stay. A we/will subject before 'send the ... code' is the sender's own action, so no sign."
+  },
+  {
+   "id": "C11",
+   "kind": "regression",
+   "title": "W1 summary names the driving sign (card number request)",
+   "ocrText": "Please send us your card number.",
+   "qr": [],
+   "expectedState": "Worth a closer look",
+   "expectedSigns": [
+    "cred-secret"
+   ],
+   "expectedRule": "W1",
+   "expectedSummaryContains": "direct request for a password, PIN, code or card number",
+   "rationale": "Correction 2: the W1 summary must say which sign drives it. Card numbers use the broad request list and are not a hand-over of a password, PIN or code, so S7 does not apply."
+  },
+  {
+   "id": "C12",
+   "kind": "regression",
+   "title": "QR decoded but not a web address (plain text)",
+   "ocrText": "Scan the code on the table to see the menu.",
+   "qr": [
+    "Welcome to the Example Cafe, table 12"
+   ],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "expectedRule": "N1",
+   "expectedLimitationContains": "not a web address",
+   "expectedCaveatContains": "decoded, but its content is not a web address",
+   "expectedCoverageContains": "QR codes:",
+   "rationale": "Correction 1(b): a decoded QR whose content is not an address is not examined as a link. Still N1 (no signs), but the result carries the QR caveat, the extra COVERAGE sentence and a limitation, and must not read as reassurance about the QR code."
+  },
+  {
+   "id": "C13",
+   "kind": "regression",
+   "title": "QR code that could not be decoded (empty value)",
+   "ocrText": "Your package will arrive tomorrow between 2 PM and 4 PM. No action is needed.",
+   "qr": [
+    ""
+   ],
+   "expectedState": "Unable to assess",
+   "expectedSigns": [],
+   "expectedRule": "U3",
+   "expectedLimitationContains": "could not be decoded",
+   "expectedCaveatContains": "could not be decoded",
+   "expectedSummaryContains": "check independently through an official channel",
+   "rationale": "Correction 1(a): a QR item with no readable value counts as not decoded. It is a gap, so no-signs becomes Unable to assess (U3) with the next-step sentence, not N1."
+  },
+  {
+   "id": "C14",
+   "kind": "regression",
+   "title": "Leading secrecy instruction before a PIN request",
+   "ocrText": "This is private. Do not tell anyone: send us your PIN.",
+   "qr": [],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret"
+   ],
+   "expectedRule": "S7",
+   "rationale": "Final review finding 1. 'Do not tell anyone' is a secrecy instruction that does not govern the request, so it is removed from the before window as well as the after window. The PIN request is then seen (send us ... PIN, a hand-over) and gives S7. Before the fix the negation hid it (N1)."
+  },
+  {
+   "id": "C15",
+   "kind": "regression",
+   "title": "Genuine 'Do not share your PIN' advice",
+   "ocrText": "For your protection, do not share your PIN with anyone. Thank you for banking with us.",
+   "qr": [],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "expectedRule": "N1",
+   "rationale": "Guard for the finding 1 fix: the secrecy strip is limited to tell/mention, so 'do not share' stays a negation and the PIN term is not a request. Expected N1 (English text, no gaps)."
+  },
+  {
+   "id": "C16",
+   "kind": "regression",
+   "title": "Payment QR code (not assessed), no text signs",
+   "ocrText": "Scan this code to pay the shop.",
+   "qr": [
+    "upi://pay?pa=test.user@examplebank&pn=Test%20Shop&am=10.00"
+   ],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "expectedRule": "N1",
+   "expectedQr": "unexamined",
+   "expectedQrKind": "payment",
+   "expectedQrStatus": "Payment QR code detected — not assessed.",
+   "expectedSummaryStartsWith": "Payment QR code detected — not assessed.",
+   "rationale": "Final review finding 2. Same input shape as E2, new QR fields. The state stays N1 (no text signs), but qr='unexamined', qrKind='payment', and the QR status line is the first words of the summary. The UI headline must be the QR line, not 'No specific warning signs identified' (see docs/architecture/analysis-engine.md)."
+  },
+  {
+   "id": "C17",
+   "kind": "regression",
+   "title": "Authenticator QR code (not assessed), no text signs",
+   "ocrText": "Scan this code with your authenticator app.",
+   "qr": [
+    "otpauth://totp/Example:user@example.test?secret=TESTTESTTEST&issuer=Example"
+   ],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "expectedRule": "N1",
+   "expectedQr": "unexamined",
+   "expectedQrKind": "authenticator",
+   "expectedQrStatus": "Authenticator QR code detected — not assessed.",
+   "expectedSummaryStartsWith": "Authenticator QR code detected — not assessed.",
+   "rationale": "Final review finding 2. Same input shape as E1. qr='unexamined', qrKind='authenticator', status line first."
+  },
+  {
+   "id": "C18",
+   "kind": "regression",
+   "title": "Unsupported QR format (telephone value), no text signs",
+   "ocrText": "Scan the code on the table to call the front desk.",
+   "qr": [
+    "tel:+15550100"
+   ],
+   "expectedState": "No specific warning signs identified",
+   "expectedSigns": [],
+   "expectedRule": "N1",
+   "expectedQr": "unexamined",
+   "expectedQrKind": "unsupported",
+   "expectedQrStatus": "QR code decoded — unsupported format.",
+   "expectedSummaryStartsWith": "QR code decoded — unsupported format.",
+   "rationale": "Final review finding 2. A decoded value that is neither a web address, a payment value nor an authenticator value is 'unsupported'. The line says only that it was decoded in a format the rules do not read."
+  },
+  {
+   "id": "C19",
+   "kind": "regression",
+   "title": "QR code that could not be read, with the new status line",
+   "ocrText": "Scan the code on the table to see the menu and opening hours.",
+   "qr": [
+    "   "
+   ],
+   "expectedState": "Unable to assess",
+   "expectedSigns": [],
+   "expectedRule": "U3",
+   "expectedQr": "undecoded",
+   "expectedQrStatus": "Unable to read QR code.",
+   "expectedSummaryStartsWith": "Unable to read QR code.",
+   "rationale": "Final review finding 2. A blank QR value counts as not decoded (like C13). No signs plus a gap gives U3; the summary starts with 'Unable to read QR code.' and keeps the next-step sentence."
+  },
+  {
+   "id": "C20",
+   "kind": "regression",
+   "title": "Unexamined payment QR together with a Strong text sign",
+   "ocrText": "Please send us your PIN so we can help you.",
+   "qr": [
+    "upi://pay?pa=test.user@examplebank&pn=Test%20Shop&am=10.00"
+   ],
+   "expectedState": "Strong warning signs",
+   "expectedSigns": [
+    "cred-secret"
+   ],
+   "expectedRule": "S7",
+   "expectedQr": "unexamined",
+   "expectedQrKind": "payment",
+   "expectedQrStatus": "Payment QR code detected — not assessed.",
+   "expectedSummaryStartsWith": "Payment QR code detected — not assessed.",
+   "rationale": "Final review finding 2. The QR limitation must not suppress or downgrade a stronger text finding: the PIN hand-over still gives Strong (S7), and the QR line is shown first as well. UI headline stays 'Strong warning signs'."
+  }
+ ]
+}

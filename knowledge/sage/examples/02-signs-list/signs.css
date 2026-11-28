@@ -1,0 +1,15 @@
+/* Calm palette, no external assets. Contrast ratios were not measured. */
+body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: #1a1a1a; background: #ffffff; }
+main { max-width: 42rem; margin: 0 auto; padding: 1rem; }
+
+:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px; }
+
+.signs { list-style: none; padding: 0; margin: 0 0 1rem; }
+/* Each sign is set apart by a border and a text label, not by color alone. */
+.signs li { padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; border-left: 6px solid #4a4a4a; background: #f4f6f8; }
+.signs p { margin: 0.25rem 0; }
+
+.evidence, code { overflow-wrap: anywhere; white-space: pre-wrap; }
+code { background: #eceff1; padding: 0 0.25rem; }
+.sign-source, .note, .label { color: #3a3a3a; }
+#check-output { white-space: pre-wrap; background: #f4f6f8; padding: 0.5rem; }

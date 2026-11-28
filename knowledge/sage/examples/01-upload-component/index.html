@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screenshot upload example (synthetic)</title>
+  <link rel="stylesheet" href="upload.css">
+</head>
+<body>
+  <main>
+    <h1>Check a screenshot</h1>
+
+    <div id="dropzone" class="dropzone">
+      <label for="file-input">Choose a screenshot image</label>
+      <p id="upload-hint" class="hint">PNG, JPEG or WebP, up to 5 MB. One image at a time. You can also drag an image onto this box.</p>
+      <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="upload-hint upload-error">
+    </div>
+
+    <!-- Both live regions exist from page load and start empty. -->
+    <p id="status" role="status"></p>
+    <p id="upload-error" class="error" role="alert"></p>
+
+    <section id="result" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading" tabindex="-1">Image received</h2>
+      <p id="result-detail"></p>
+    </section>
+  </main>
+  <script src="upload.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "generator" : "tests\/gen_ocr_fixtures.swift (CoreGraphics\/CoreText\/CIQRCodeGenerator)",
+  "items" : [
+    {
+      "expected_text" : "URGENT: Your account at Example Bank is locked. Verify at https:\/\/example.test\/login within 24 hours",
+      "file" : "sms_main.png",
+      "height" : 420,
+      "note" : "fake bank SMS, Helvetica 44pt, black on white",
+      "width" : 1080
+    },
+    {
+      "expected_text" : "The community garden meeting has moved to Thursday evening. Please bring your own gloves and a reusable water bottle. Parking is available behind the library, and the side gate will be open from six o'clock until eight.",
+      "file" : "paragraph.png",
+      "height" : 620,
+      "note" : "plain paragraph, Helvetica 36pt, near-black on white",
+      "width" : 1080
+    },
+    {
+      "expected_text" : "URGENT: Your account at Example Bank is locked. Verify at https:\/\/example.test\/login within 24 hours",
+      "file" : "lowcontrast.png",
+      "height" : 420,
+      "note" : "same SMS, text gray 0.62 on gray 0.72 (low contrast)",
+      "width" : 1080
+    },
+    {
+      "expected_text" : "URGENT: Your account at Example Bank is locked. Verify at https:\/\/example.test\/login within 24 hours",
+      "file" : "noisy.png",
+      "height" : 420,
+      "note" : "same SMS, every pixel blended 50\/50 with seeded random gray noise",
+      "width" : 1080
+    },
+    {
+      "expected_text" : "URGENT: Your account at Example Bank is locked. Verify at https:\/\/example.test\/login within 24 hours",
+      "file" : "tiny.png",
+      "height" : 200,
+      "note" : "same SMS, Helvetica 13pt in a 1080 px wide image",
+      "width" : 1080
+    },
+    {
+      "expected_text" : "",
+      "file" : "blank.png",
+      "height" : 400,
+      "note" : "blank white image",
+      "width" : 800
+    },
+    {
+      "expected_text" : "Scan this code to confirm your parcel delivery at Example Post.",
+      "file" : "qr_text.png",
+      "height" : 760,
+      "note" : "text line plus a QR code below it",
+      "qr_payload" : "https:\/\/example.test\/parcel",
+      "width" : 1080
+    }
+  ]
+}

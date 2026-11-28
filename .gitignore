@@ -1,0 +1,52 @@
+# macOS
+.DS_Store
+._*
+
+# Secrets and local config
+.env
+.env.*
+.claude/settings.local.json
+
+# Dependencies and tooling
+node_modules/
+.netlify/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Test and log artifacts
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+*.log
+
+# Scratch
+tmp/
+scratch/
+.scratch/
+
+# Unapproved third-party artifacts (for example a downloaded file that Natty
+# has not yet approved) may be parked ONLY in this narrow folder so they cannot be
+# committed by accident. Do not replace this with a blanket vendor/ rule.
+public/vendor/_unapproved/
+
+# Required runtime assets: only these exact files are allowed under
+# public/vendor/opencv/ and public/vendor/tesseract/. Anything else placed in
+# those folders stays ignored until it is approved and listed here.
+# Provenance, versions and SHA-256: public/vendor/README.md.
+# Licences: public/vendor/THIRD-PARTY-NOTICES.md.
+public/vendor/opencv/*
+!public/vendor/opencv/opencv.js
+public/vendor/tesseract/*
+!public/vendor/tesseract/tesseract.min.js
+!public/vendor/tesseract/core/
+public/vendor/tesseract/core/*
+!public/vendor/tesseract/core/tesseract-core-lstm.wasm.js
+!public/vendor/tesseract/core/tesseract-core-simd-lstm.wasm.js
+!public/vendor/tesseract/core/tesseract-core-relaxedsimd-lstm.wasm.js
+!public/vendor/tesseract/lang/
+public/vendor/tesseract/lang/*
+!public/vendor/tesseract/lang/eng.traineddata.gz

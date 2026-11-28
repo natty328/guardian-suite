@@ -1,0 +1,29 @@
+diff --git a/src/render-signs.js b/src/render-signs.js
+new file mode 100644
+--- /dev/null
++++ b/src/render-signs.js
+@@ -0,0 +1,24 @@
++// SYNTHETIC EXAMPLE. Fictional data only. Not project code.
++export function renderSigns(container, signs) {
++  container.textContent = '';
++  for (const sign of signs) {
++    const row = document.createElement('li');
++    row.innerHTML = '<strong>' + sign.title + '</strong>: ' + sign.snippet;
++    if (sign.url) {
++      const a = document.createElement('a');
++      a.href = sign.url;
++      a.textContent = sign.url;
++      row.appendChild(a);
++    }
++    container.appendChild(row);
++  }
++}
++
++export async function lookUpDomain(host) {
++  const res = await fetch('https://reputation.example.test/check?d=' + host);
++  return res.json();
++}
++
++export function remember(signs) {
++  localStorage.setItem('last-check', JSON.stringify(signs));
++}

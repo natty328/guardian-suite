@@ -1,0 +1,46 @@
+/* Calm palette, no external fonts or assets. Contrast ratios were not measured. */
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: #1a1a1a;
+  background: #ffffff;
+}
+main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+
+.dropzone {
+  padding: 1rem;
+  border: 2px dashed #4a4a4a;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+/* Drag state is shown by a solid, thicker border AND a tint, not by color alone. */
+.dropzone.is-dragover {
+  border-style: solid;
+  border-width: 4px;
+  background: #eef2f7;
+}
+
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.hint { margin: 0 0 0.75rem; }
+
+/* 44 px is above the 24 px minimum of WCAG 2.2 SC 2.5.8. Not measured in a browser. */
+input[type="file"] { min-height: 44px; max-width: 100%; font: inherit; }
+
+:focus-visible { outline: 3px solid #0b3d91; outline-offset: 2px; }
+
+#status, .error { margin: 0.75rem 0 0; }
+#status:empty, .error:empty { margin: 0; }
+.error {
+  padding: 0.5rem 0.75rem;
+  border-left: 6px solid #5c3a00;
+  background: #fff3d6;
+  color: #3d2600;
+}
+.error:empty { padding: 0; border: 0; background: none; }
+
+#result { margin-top: 1rem; }
+#result-detail { overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dropzone { transition: none; }
+}

@@ -1,0 +1,28 @@
+{
+  "generator" : "gen_qr.swift (CIQRCodeGenerator, level M, scale 8, quiet zone 4)",
+  "items" : [
+    {
+      "file" : "qr_benign.png",
+      "height" : 312,
+      "id" : "qr_benign",
+      "oracle_decoded" : [
+        "https:\/\/example.test\/verify"
+      ],
+      "oracle_match" : true,
+      "payload" : "https:\/\/example.test\/verify",
+      "width" : 312
+    },
+    {
+      "file" : "qr_hostile.png",
+      "height" : 280,
+      "id" : "qr_hostile",
+      "oracle_decoded" : [
+        "<img src=\"\/xss-probe\">"
+      ],
+      "oracle_match" : true,
+      "payload" : "<img src=\"\/xss-probe\">",
+      "width" : 280
+    }
+  ],
+  "oracle" : "CIDetector CIDetectorTypeQRCode, accuracy high, decoded from written PNG"
+}
