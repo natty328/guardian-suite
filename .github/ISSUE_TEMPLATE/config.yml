@@ -1,0 +1,7 @@
+# Untested: written from GitHub's documentation for issue template configuration
+# (blank_issues_enabled and contact_links with name, url and about). Not run on GitHub yet.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security or privacy concern privately
+    url: https://github.com/Natty328/guardian-suite/blob/main/SECURITY.md
+    about: Do not describe an unfixed vulnerability in a public issue. The private reporting channel is being enabled; confirm before use. Read SECURITY.md first.

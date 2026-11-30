@@ -1,0 +1,6 @@
+# Third-party code only. Never mark first-party code here.
+public/vendor/**                               linguist-vendored
+tests/vendor/**                                linguist-vendored
+public/workers/tesseract/worker.min.js         linguist-vendored
+# Our own notes inside public/vendor/ are first-party.
+public/vendor/*.md                             -linguist-vendored

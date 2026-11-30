@@ -54,8 +54,8 @@ LinkedIn: [www.linkedin.com/in/nastassia-m-08757b340](https://www.linkedin.com/i
 Professor: Dr Ernesto Lee
 Do not publish placeholders as confirmed information.
 Personal email, home location, family information, local usernames and course section identifiers remain private.
-Create the sibling private directory ../guardian-suite-private/publication if needed.
-Preserve the Workstream A report there and maintain one readiness-register.md containing:
+Create the sibling private directory (a private project folder) if needed.
+Preserve the Workstream A report there and maintain one readiness-register.md (retained privately) containing:
 
 * Directory-level A–D publication classifications.
 * Individual exceptions where necessary.
@@ -152,9 +152,9 @@ Branch feat/mvp-core at 8b951a6. Nothing has been pushed.
 
 ### Locations
 
-- Private snapshot: ../guardian-suite-private/snapshot-2026-11-28/
+- Private snapshot: a private project folder
 - Publication workspace: ../guardian-suite-publication/
-- Private publication records: ../guardian-suite-private/publication/ (workstream-a-report.md and readiness-register.md)
+- Private publication records: a private project folder (workstream-a-report.md (retained privately) and readiness-register.md (retained privately))
 
 ### Sequence
 
@@ -192,24 +192,24 @@ Intended repository (planned, not created): public, named guardian-suite, under 
 ## Handoff log
 
 - 2026-11-28 | Orion → Quill | Save this brief | Input: Natty's authorization message | Output: this file | Evidence: n/a (documentation) | Status: Done
-- 2026-11-28 | Orion → Forge | Create and verify the private snapshot and the start-of-milestone frozen-hash check | Input: brief §1 | Output: docs/status/2026-11-28-private-snapshot-verification.md | Status: In progress
-- 2026-11-28 | Forge → Orion | Snapshot complete | Output: docs/status/2026-11-28-private-snapshot-verification.md | Status: Done (all checks PASS per Forge; bundle excludes dangling 8e8199b, which is preserved in the snapshot copy's .git; restore from bundle not tested)
+- 2026-11-28 | Orion → Forge | Create and verify the private snapshot and the start-of-milestone frozen-hash check | Input: brief §1 | Output: docs/status/2026-11-28-private-snapshot-verification.md (retained privately) | Status: In progress
+- 2026-11-28 | Forge → Orion | Snapshot complete | Output: docs/status/2026-11-28-private-snapshot-verification.md (retained privately) | Status: Done (all checks PASS per Forge; bundle excludes dangling 8e8199b, which is preserved in the snapshot copy's .git; restore from bundle not tested)
 - 2026-11-28 | Orion → Atlas | Licensing and vendor readiness (brief §2) | Status: In progress
 - 2026-11-28 | Orion → Forge | Legacy reconciliation and academic evidence trace (read-only) | Output: docs/status/2026-11-28-legacy-reconciliation-and-academic-trace.md | Status: In progress
 - 2026-11-28 | Orion → Quill | Docs, knowledge, register (brief §3) | Status: In progress
 - 2026-11-28 | Forge → Orion | Legacy reconciliation and academic trace | Output: docs/status/2026-11-28-legacy-reconciliation-and-academic-trace.md | Status: Done (11 items: 4 superseded, 7 test defects, 0 regressions; academic evidence gaps G1 responsiveness not measured, G2 .delete() not observed at runtime on the production worker, G3 hostile-reply check not rerun on the current build; nothing implemented)
 - 2026-11-28 | Quill → Orion | Docs, knowledge, register (first pass) | Status: Done
 - 2026-11-28 | Orion → Quill | Apply owner rights notice and register updates | Status: Done (when you finish)
-- 2026-11-28 | Atlas → Orion | Licensing and vendor readiness | Outputs: public/vendor/THIRD-PARTY-NOTICES.md, public/vendor/README.md, .gitignore, THIRD-PARTY-NOTICES.md, docs/engineering/vendor-runtime-notes.md, knowledge/atlas/sources.md | Status: Done (compiler-rt and openlibm Unresolved; pdf.ttf open)
+- 2026-11-28 | Atlas → Orion | Licensing and vendor readiness | Outputs: public/vendor/THIRD-PARTY-NOTICES.md, public/vendor/README.md, .gitignore, THIRD-PARTY-NOTICES.md, docs/engineering/vendor-runtime-notes.md (retained privately), knowledge/atlas/sources.md | Status: Done (compiler-rt and openlibm Unresolved; pdf.ttf open)
 - 2026-11-28 | Orion → Quill | Owner README corrections, register and log update | Status: Done
 - 2026-11-28 | Orion → Atlas | Publication export and sanitization to ../guardian-suite-publication/ | Status: In progress
-- 2026-11-28 | Orion → Atlas | Export and sanitization | Output: ~/Documents/guardian-suite-publication (393 files); private export-manifest.txt, sanitization.diff, export-notes.md | Status: Implemented (Forge verification pending)
-- 2026-11-28 | Orion → cipher-review | Narrow publication review | Output: docs/status/2026-11-28-security-review-publication-candidate.md (saved verbatim by Forge) | Status: Blocking: yes (F1–F3), escalated to Natty
-- 2026-11-28 | Natty → Orion | F1(a), F2(a), F3(a) approved; F4 approved; F5 deferred | Status: Recorded
-- 2026-11-28 | Orion → Quill | F1–F4 corrections, review header, register | Status: Done
+- 2026-11-28 | Orion → Atlas | Export and sanitization | Output: ~/Documents/guardian-suite-publication (393 files); private export-manifest.txt (retained privately), sanitization.diff (retained privately), export-notes.md (retained privately) | Status: Implemented (Forge verification pending)
+- 2026-11-28 | Orion → cipher-review | Narrow publication review | Output: docs/status/2026-11-28-security-review-publication-candidate.md (retained privately) (saved verbatim by Forge) | Status: (review outcome retained privately), escalated to Natty
+- 2026-11-28 | Natty → Orion | (review outcome retained privately) | Status: Recorded
+- 2026-11-28 | Orion → Quill | corrections following the review, review header, register | Status: Done
 - 2026-11-28 | Orion → Atlas | Sync corrected files and exclude security reviews from the publication tree | Status: In progress
-- 2026-11-28 | Atlas → Orion | Sync README.md and SECURITY.md; exclude security reviews | Output: publication tree 368 files; 25 review files removed (24 security-review files plus 2026-11-22-security-re-review-extraction-fixes.md, a security review covered by F3 and the "current security review and its follow-up" instruction); 43 links unlinked | Status: Implemented
-- 2026-11-28 | Orion → cipher-review | Follow-up on F1–F4 | Output: docs/status/2026-11-28-security-review-publication-candidate-followup.md | Status: Blocking: no (security review, not test evidence)
+- 2026-11-28 | Atlas → Orion | Sync README.md and SECURITY.md; exclude security reviews | Output: publication tree 368 files; 25 review files removed (24 security-review files plus 2026-11-22-security-re-review-extraction-fixes.md (retained privately), a security review covered by F3 and the "current security review and its follow-up" instruction); 43 links unlinked | Status: Implemented
+- 2026-11-28 | Orion → cipher-review | Follow-up review | Output: docs/status/2026-11-28-security-review-publication-candidate-followup.md (retained privately) | Status: (review outcome retained privately) (security review, not test evidence)
 - 2026-11-28 | Orion → Forge | Consolidated publication verification | Output: docs/status/2026-11-28-publication-candidate-verification.md | Status: Tested, mixed: 6 PASS, 2 FAIL (stale copy of this brief in the candidate; public/samples/README.md is an internal note in the served folder), 2 INFO
 - 2026-11-28 | Orion → Atlas | Fix the two FAILs: trim the served samples README in the publication copy; re-sync this brief | Status: Implemented. public/samples/README.md trimmed to user-facing text; brief re-synced.
 - 2026-11-28 | Orion → Forge | Targeted recheck of checks 4 and 5 only (new evidence file) | Output: docs/status/2026-11-28-publication-candidate-verification-recheck.md | Status: Tested, PASS (checks 4 and 5). Forge's first matching script in 4b was defective; it was corrected, and both attempts are recorded.

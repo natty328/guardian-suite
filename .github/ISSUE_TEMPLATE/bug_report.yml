@@ -1,0 +1,60 @@
+# Untested issue form. Not run on GitHub yet.
+name: Bug report
+description: Something did not work as described.
+title: "Bug: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Please use made-up data only. Do not describe an unfixed security vulnerability here; see SECURITY.md instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you see?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Use made-up data only (made-up names and numbers, example.test addresses).
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: For example, Chrome 158
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Release or repository revision
+      description: If you know it.
+  - type: textarea
+    id: changes
+    attributes:
+      label: Anything you changed
+      description: For example, browser settings, extensions or files.
+  - type: checkboxes
+    id: synthetic-data
+    attributes:
+      label: Made-up data only
+      options:
+        - label: I did not include real messages, screenshots, credentials, authentication codes or personal details.
+          required: true

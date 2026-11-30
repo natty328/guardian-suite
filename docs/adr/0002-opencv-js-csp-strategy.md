@@ -1,11 +1,13 @@
 # ADR-0002: Running OpenCV.js under a strict CSP
 
-- **Status:** Proposed, pending Natty (not adopted; no CSP, header or build change is made by this document). Natty's 2026-11-25 direction is recorded in Revision 4 below; it does not change this status. Only Natty changes it.
-- **Date:** 2026-11-21 (amended 2026-11-22; revised again 2026-11-22 after the Opus architecture review, see Review history item 8; Revision 4 on 2026-11-25, item 9; Revision 4.1, a documentation reconciliation, on 2026-11-25, item 10)
-- **Author:** Cipher. Revisions 3, 4 and 4.1 (items 8, 9 and 10) have **not** had their own review pass yet (the 2026-11-25 review in `docs/status/2026-11-25-security-review-headers-deps-d4.md` is of Revision 4 and found the drift that 4.1 corrects). Needs Natty's decision.
+- **Status:** Accepted with qualification (Natty, 2026-11-30). The qualification is the section "Acceptance and qualification (2026-11-30)" below and is part of the status: the acceptance cannot be quoted without it. The history sections keep the statuses they had when written (for example "Proposed" in Revisions 4 and 4.1); they are not rewritten.
+- **Date:** 2026-11-21 (amended 2026-11-22; revised again 2026-11-22 after the Opus architecture review, see Review history item 8; Revision 4 on 2026-11-25, item 9; Revision 4.1, a documentation reconciliation, on 2026-11-25, item 10; Revision 5, the acceptance qualification, on 2026-11-30, item 11)
+- **Author:** Cipher. **Review status (corrected 2026-11-30):** cipher-review reviewed Revision 4 (2026-11-25, findings F1 to F4), the Revision 4.1 corrections (Blocking: no), a 2026-11-26 correction batch for the header rules, and on 2026-11-30 the acceptance criteria of this ADR (Blocking: yes on two owner decisions, CR-1 and CR-2, since decided by Natty; see the qualification section). The 4.1 review did not cover the ADR body below "Revision 4.1". **Revision 5 (item 11) has not had its own cipher-review pass.** cipher-review has not marked any of its own findings resolved.
 - **Decision owner:** Natty
 
-> Nothing here is "verified." Only Forge's recorded evidence in docs/status/ can verify. No privacy claim may be made publicly because of this ADR. Every policy string below is **proposed, untested**. Items still unconfirmed are labeled **[UNCONFIRMED]**.
+> Nothing here is "verified." Only Forge's recorded evidence in docs/status/ can verify. This ADR is a security-architecture decision record, **not a privacy verification**, and no privacy claim may be made publicly because of it. Policy strings below are the proposed design; the hosted and local observations that bear on them are listed, with their evidence type, in the qualification section. Items still unconfirmed are labeled **[UNCONFIRMED]**.
+
+**Private files.** Files named in code style and not present in this repository are retained privately.
 
 ## Review history
 
@@ -21,6 +23,125 @@
 9. **Revision 4 (Cipher, 2026-11-25), still Proposed:** records Natty's choice of Option 2 with safeguards and rewrites the header architecture (partitioned per-path rules, separate OCR worker policy, new directory layout). Where Revision 4 conflicts with text below, **Revision 4 wins**; the older text is kept as history and marked "superseded" where it matters. Numbering used here: revision 1 = item 3 (2026-11-21), revision 2 = item 6 (2026-11-22 amendment), revision 3 = item 8 (2026-11-22), revision 4 = this one. It needs a new cipher-review pass and Forge's runtime evidence.
 
 10. **Revision 4.1 (Cipher, 2026-11-25), still Proposed:** reconciles Revision 4 with the implementation after cipher-review findings F3 and F4. Documentation only. It corrects counts, paths and the language-data note and records limitations. It is not architectural acceptance and not deployment authorization. See "Revision 4.1" below.
+
+11. **Revision 5 (Cipher, 2026-11-30), under Natty's Gate 2 authorization:** records Natty's 2026-11-30 owner decisions (CR-1 and CR-2 risk acceptances, the Option 2 scope and expiry, F1, F2, and the change of status to "Accepted with qualification"). It adds the section "Acceptance and qualification (2026-11-30)", corrects stale review-status and "unconfirmed" statements in place (each marked "Revision 5"), and updates the "Approvals needed" list. It changes no policy string, rule or code. The original decision history and cipher-review's findings are preserved; no unmet, untested or partly tested criterion is marked as passed. It needs its own cipher-review pass.
+
+## Acceptance and qualification (2026-11-30)
+
+**Status: Accepted with qualification (Natty, 2026-11-30).** Natty's decision, quoted from her chat message of 2026-11-30 as recorded by Orion: "I approve changing ADR-0002 from Proposed to Accepted with qualification." She added: "Preserve the original decision history and cipher-review's findings. Do not retrospectively mark unmet or untested criteria as passed."
+
+**What is accepted.** The header and CSP architecture only: partitioned per-path rules, no `/*` rule, `'unsafe-eval'` scoped to `/workers/opencv/*`, a separate OCR worker policy, as deployed from `main@60eedd8` on a private (access-controlled) Netlify deployment. All hosted evidence comes from that private deployment; the production and public-visitor state has not been observed. It rests on two kinds of evidence that must not be merged: owner-reported hosted observations (not agent-executed, not reproduced by the project's test tooling) and agent-executed local tests against a local model of Netlify. Neither is a Forge verification of the hosted site.
+
+**Review record.** The acceptance review is `2026-11-30-security-review-adr0002-acceptance.md` (security review by cipher-review, Sonnet, not test evidence; private, class C, referenced by name only and not linked). Its findings CR-1 to CR-9 are preserved unchanged in that file. It was "Blocking: yes" because of two owner decisions (CR-1, CR-2). Natty has made those decisions (sections 1 and 3). cipher-review has not re-run since, and nothing here marks a finding "resolved".
+
+### 1. CR-1: accepted risk, OpenCV artifact
+
+Natty's decision, quoted:
+
+> "I accept the underlying risk identified in CR-1, with the following clarification:
+> Guardian Suite v1.0.0 uses the official upstream OpenCV.js 5.1.0 release artifact. Its identity has previously been checked against the upstream release, but its build provenance, reproducibility and internal behavior have not been independently established or comprehensively audited by this project.
+> The artifact processes image pixels, executes within a dedicated worker that permits dynamic code execution, and may access browser storage APIs available to that worker.
+> Restrictive response headers are an important security control, but they do not constitute proof of universal network isolation or eliminate the risks associated with executing third-party code.
+> I accept these residual risks within the explicitly limited scope and duration defined below.
+> Forge must confirm the required deployed security headers following each application deployment. Preserve the distinction between the previously established upstream artifact identity and the outstanding hosted artifact hash verification."
+
+Two different things are kept apart:
+
+| Item | State |
+|---|---|
+| Upstream artifact identity (the file as published upstream, SHA-256 in "Artifact provenance" below) | Checked earlier, as stated by Natty. This ADR does not re-establish it. Its build provenance, reproducibility and behavior remain unestablished. |
+| Hosted artifact hash (the bytes actually served by the deployed site) | **Not observed. Outstanding.** No evidence compares the deployed `opencv.js` SHA-256 with the pinned hash (criterion 13 below: Unmet). |
+
+The wording proposed under "Risk acceptance wording for Natty" below is kept as history. Natty accepted the underlying risk with her clarification above, within the scope in section 2.
+
+### 2. Option 2: scope, duration and review
+
+Natty's decision: Option 2 is authorized under these conditions.
+
+| Condition | Decision |
+|---|---|
+| Scope | Guardian Suite v1.0.0 (Computer Vision Edition), including maintenance releases that do not materially alter the accepted security architecture or risk profile |
+| Environment | The production deployment and its associated development and verification environments |
+| Effective date | 2026-11-30 |
+| Progress review | No later than 2027-02-28 |
+| Expiry | 2027-03-31, or replacement with an appropriately validated self-built OpenCV artifact, whichever occurs first |
+| Renewal | None automatic. If the underlying risks remain unresolved at expiry, continued public operation needs a new explicit owner decision supported by updated evidence |
+| Transfer | Does not automatically transfer to Guardian Suite v2.0.0 (Capstone Edition) |
+| If not renewed or replaced | The affected public functionality must be suspended |
+| Material change | Any material change to the OpenCV artifact, the worker architecture, the CSP configuration or the associated risk profile requires reassessment before deployment |
+
+Option 1 (a validated self-built OpenCV) remains the route that replaces this exception. Installing a toolchain still needs Natty's separate approval.
+
+### 3. CR-2: worker storage residual (named, time-limited)
+
+Natty's decision, quoted verbatim from her chat message of 2026-11-30 (as recorded in the milestone brief, "Owner decisions, 2026-11-30"):
+
+> "I accept CR-2 as a named, time-limited residual risk for the Computer Vision Edition.
+> The current Reset app data implementation addresses the application's defined storage lifecycle but does not establish comprehensive removal of every form of storage that third-party worker code could potentially create.
+> Test 16 remains NOT RUN. This decision does not imply that the test passed or that such additional storage was observed.
+> No comprehensive storage-erasure or secure-deletion claim is authorized.
+> Address worker storage coverage, Reset behavior and the associated verification requirements as part of the next security architecture milestone, subject to the same March 31, 2027 expiration and February 28 progress review.
+> No implementation changes are authorized for CR-2 during the current release preparation."
+
+**Revision 5 note (2026-11-30):** the scope of the erasure-claim rule is applied by this project to the UI, the README and all docs. Those words are Cipher's application of her sentence, not part of her quote.
+
+For the code facts behind this, see "Residual reach of the worker" (storage row) and the Reset requirement below. As of the 2026-11-30 review, the reset code deletes only the `scamshield` database.
+
+### 4. F1 and F2
+
+- **F1 (wildcard depth): accepted for tested paths only.** The owner observed the expected header set on hosted responses at depths 2 and 3 for six paths: three nested script paths under `/js/`, `/vendor/opencv/opencv.js`, one `relaxedsimd-lstm` Tesseract core under `/vendor/tesseract/core/`, and `/vendor/tesseract/lang/eng.traineddata.gz`. This is not extrapolated. The `simd-lstm` and plain `lstm` cores were not requested, and other nested paths were not tested.
+- **F2 (404 coverage): closed by owner risk acceptance, not by coverage.** Natty accepted the confirmed absence of custom security headers on unmatched 404 paths as a documented residual risk for the current static fallback page, and accepted the unstyled nested 404 that the restrictive path-specific CSP produces. Her wording: "These F2 decisions must not be interpreted as confirmation that all 404 responses receive the intended custom security headers." **This does not establish that all 404 responses receive the intended custom security headers.** One observation points the other way: a missing file under `/js/` returned that directory's script headers. A 404 under another directory rule, for example `/workers/opencv/*` (where the response would carry `'unsafe-eval'`), is inferred and untested. The 404 page is static and does not echo the URL.
+
+### 5. Evidence gaps carried forward
+
+All are Low or Info in the review and stay open. No retest is requested by this ADR.
+
+- The deployed `opencv.js` SHA-256 was not observed (see section 1).
+- For the page, scan, OpenCV-worker and OCR-worker responses only the CSP line was reported. Absence of the companion headers on the worker responses, the header count and the separator were not reported. One pasted block covered ten URLs.
+- The `simd-lstm` and plain `lstm` cores were not requested. H4 and H11 were not run. Firefox and Safari are not covered (Chrome is the required browser).
+- The hosted session ran with Netlify's authenticated private-preview toolbar present. The ADR's own rule says the privacy verification must not run on a page with the toolbar injected. The owner reported these observations as not a privacy verification, and the toolbar and Drawer configuration remain accepted by Natty with no CSP relaxation authorized. The public-visitor state is to be re-checked in the unauthenticated smoke test.
+- **Docs conflict (CR-9, to refresh):** this ADR (see "Background") and an independent reviewer's source notes read Netlify's documentation as saying a wildcard matches within a path segment. The owner's hosted observation shows a match at depths 2 and 3. The observation controls for the tested paths only. Cipher is to refresh the unconfirmed list in `knowledge/cipher/sources.md` (S20). Netlify's page was not re-read for Revision 5.
+
+### 6. Criterion status
+
+Taken from the 2026-11-30 acceptance review, adapted. Nothing is upgraded. Evidence types: **owner-reported hosted** (not agent-executed, not reproduced); **agent-executed local** (a local model, not Netlify; run against an earlier header-rule hash and not rerun on the current one); **config-derived** (read from `netlify.toml`, not byte-compared with the deployed commit); **owner-accepted risk** (a decision, not evidence); **none**.
+
+| # | Criterion | Evidence type | Status |
+|---|---|---|---|
+| 1 | Strict page CSP; no `'unsafe-eval'`, `'wasm-unsafe-eval'` or `'unsafe-inline'` on any page | config-derived; owner-reported hosted; agent-executed local | Met |
+| 2 | `'unsafe-eval'` scoped exclusively to the OpenCV worker | config-derived; owner-reported hosted; agent-executed local | Met for tested responses (see F2, 404 inference) |
+| 3 | Separate policy for the OCR worker | config-derived; owner-reported hosted; agent-executed local | Met |
+| 4 | Worker files in separate directories | config-derived; owner-reported hosted | Met |
+| 5 | Route-coverage check Part A | agent-executed local | Partially met (3 known gaps; self-test not rerun) |
+| 6 | Raw headers on a hosted deployment: exactly one CSP header, no combined values | owner-reported hosted | Partially met (CSP lines only; count and separator unreported) |
+| 7 | F1, wildcard depth | owner-reported hosted | Met for tested paths only |
+| 8 | F2, 404 coverage | owner-reported hosted; owner-accepted risk | Closed by risk acceptance only, not by coverage |
+| 9 | No unintended public route or worker resource without its policy | owner-reported hosted; agent-executed local | Met for tested paths; untested aliases remain fail-open |
+| 10 | Test 6 / H5: OpenCV initializes under the strict worker CSP; probes blocked | agent-executed local; owner-reported hosted | Met |
+| 11 | Test 12 / H8: nested workers blocked; test shown able to fail | agent-executed local (Chrome) | Met locally; hosted not run |
+| 12 | Test 14 / H1: no page violations in normal use | agent-executed local; owner-reported hosted | Met |
+| 13 | Deployed `opencv.js` SHA-256 equals the pinned hash | none | Unmet (no evidence) |
+| 14 | H8b / S16: a CSP header on a script response does not break loading | agent-executed local; owner-reported hosted | Met |
+| 15 | Drawer / private-preview toolbar absent for the privacy verification | owner-reported hosted; owner-accepted risk | Not run (carried to the unauthenticated smoke test) |
+| 16 | A cipher-review of the revision is recorded | prior reviews | Partially met (this Revision 5 text is not yet reviewed) |
+| 17 | H12 / network guard: zero external observations | agent-executed local; owner-reported hosted | Unmet as emitted: the Strict network FAIL continues |
+| 18 | Test 16: worker storage reach and Reset | config-derived; owner-reported hosted (app database removal only) | Not run (test 16 NOT RUN); residual accepted by Natty (section 3) |
+| 19 | Natty accepts the risk (CR-1) | owner-accepted risk | Unmet at review time; decided by Natty on 2026-11-30, accepted in her own words (CR-1 clarification), not the reworded text (a decision, not evidence) |
+| 20 | Scope of Option 2 | owner-accepted risk | Unmet at review time; decided by Natty on 2026-11-30 (a decision, not evidence) |
+| 21 | Other bundled cores, H4, H11, non-Chrome browsers | agent-executed local | Not run (accepted or optional) |
+
+### 7. What this acceptance does not do
+
+- **The Strict network FAIL continues.** The last agent-executed network-guard rerun reported OVERALL FAIL as emitted. It had zero app-attributed rows; the FAIL came from one `chrome://` browser-UI row in the first phase. It is not reinterpreted here, and the hosted manual observation is not a rerun.
+- **P1b and P12 stay held.** No public privacy claim may rest on this ADR.
+- **This ADR is not a privacy verification.** Nothing here is Forge-verified.
+- **No storage-erasure claim** (section 3). **No claim of universal network isolation**: response headers are a control, not a proof (section 1).
+- **Header confirmation after each deployment.** Forge must confirm the required deployed security headers following every application deployment. Until Forge records that for a given deployment, the header state of that deployment is not confirmed.
+- **Reassessment** is required before deployment on any material change (section 2).
+
+### 8. Still needed
+
+A cipher-review pass of this Revision 5 text; Forge's per-deployment header confirmation; the unauthenticated production smoke test; refresh of the Netlify-wildcard entry in Cipher's sources (CR-9); the next security-architecture milestone for CR-2; the 2027-02-28 progress review; a replacement or new owner decision by 2027-03-31.
 
 ## Revision 4 (2026-11-25): Option 2 with safeguards
 
@@ -80,7 +201,7 @@ Unintended public routes found in the tree today: `public/vendor/README.md` and 
 ### Trade-offs and residual risks (new or restated)
 
 1. **Fail-open on unlisted paths** (above). A new top-level file, directory or HTML page has no CSP until a rule is added.
-2. **`'unsafe-eval'` plus an unverified 15.9 MB binary** in the OpenCV worker. Risk acceptance wording (unchanged, not yet accepted by Natty) is below. The exception is limited to one response path, and the worker is held from the network by `connect-src 'none'` and from nesting by `worker-src 'none'`, but only if Netlify applies the header to that path (covered by the route check and H2).
+2. **`'unsafe-eval'` plus an unverified 15.9 MB binary** in the OpenCV worker. Risk acceptance wording (unchanged, not yet accepted by Natty) is below. **Revision 5 note: see section 1.** The exception is limited to one response path, and the worker is held from the network by `connect-src 'none'` and from nesting by `worker-src 'none'`, but only if Netlify applies the header to that path (covered by the route check and H2).
 3. **INERT-SCRIPT and "ignored as a script" behavior is unverified** (S16). The design assumes a CSP header on a response loaded by `<script>`, a module import or `importScripts` has no effect on that load, and that the same file started as a worker is held to `default-src 'none'`. Tests H5, H6, H8b, H10 decide. If a browser applies the header to the load, the app fails closed (visible), not open.
 4. **OCR worker keeps `connect-src 'self'`** (language data). Residual: a same-origin GET channel (data in a query string reaches Netlify logs). It cannot be path-limited without the deploy host. The scan page also has `connect-src 'self'` for the sample image fetch. Both are the "same-origin reach" class in the table below, and the no-proxy rule keeps it from becoming third-party reach. Possible later tightening: the page fetches the language data and hands it to the worker (needs Vera and a Tesseract option, unconfirmed), and drop the sample `fetch`.
 5. **Worker storage access** (Concern M3) is unchanged by this revision; the OCR worker has the same same-origin storage reach as the OpenCV worker. Nexus's reset design must clear all origin storage; test 16 stays.
@@ -118,15 +239,17 @@ Source: `docs/status/2026-11-25-security-review-headers-deps-d4.md` (findings F1
 
 The policy strings (P-STATIC, P-SCAN, W-OPENCV, W-OCR, INERT-SCRIPT, INERT-ASSET) and companion headers are **unchanged**. Only paths, the two added exact rules and the counts changed. `docs/security/headers-spec.md` was reconciled the same day (paste block, path tables, counts, and a "Reconciliation history" section).
 
-### Limitations (current, all unconfirmed until a hosted preview, which is not authorized)
+### Limitations (as written 2026-11-25, all then unconfirmed; Revision 5 status notes added 2026-11-30)
 
-1. **F1, wildcard depth.** Rules `/js/*`, `/workers/opencv/*`, `/vendor/opencv/*`, `/vendor/tesseract/core/*`, `/vendor/tesseract/lang/*`, `/css/*`, `/assets/*`, `/samples/*` assume `*` matches at any depth. Netlify's docs, as read, say a wildcard matches within a path segment. If it does not cross `/`, nested files (for example `/js/ui/dom.js`) get no CSP, and a failed match on `/workers/opencv/*` would be invisible because the worker still runs. Offline Part A uses our assumed glob and cannot settle this. Part B (raw headers on a preview for a nested path, both worker paths, `core/*.wasm.js` and `lang/eng.traineddata.gz`) can. If `*` is not recursive, add per-directory rules; never add `/*`.
-2. **F2, 404.** A real 404 response is probably **not** covered by the `/404.html` rule: Netlify most likely matches header rules against the requested path, not the served file. Only a direct request for `/404.html` is then covered. Impact is low (static page, no inline code, no URL echo). To be recorded by Forge on a preview (H3); acceptance of any residual gap is Natty's.
+The original text below is kept as history. Where a hosted observation has since been reported by the owner, a "Revision 5 status" note says what it covers and what it does not. See "Acceptance and qualification (2026-11-30)".
+
+1. **F1, wildcard depth.** Rules `/js/*`, `/workers/opencv/*`, `/vendor/opencv/*`, `/vendor/tesseract/core/*`, `/vendor/tesseract/lang/*`, `/css/*`, `/assets/*`, `/samples/*` assume `*` matches at any depth. Netlify's docs, as read, say a wildcard matches within a path segment. If it does not cross `/`, nested files (for example `/js/ui/dom.js`) get no CSP, and a failed match on `/workers/opencv/*` would be invisible because the worker still runs. Offline Part A uses our assumed glob and cannot settle this. Part B (raw headers on a preview for a nested path, both worker paths, `core/*.wasm.js` and `lang/eng.traineddata.gz`) can. If `*` is not recursive, add per-directory rules; never add `/*`. **Revision 5 status (2026-11-30):** no longer "unconfirmed" for the tested paths. The owner reported a hosted match with the expected header set at depths 2 and 3 for six paths (see qualification section 4). Confirmed for those paths only; other nested paths and the `simd-lstm` and plain `lstm` cores were not tested, and nothing is extrapolated. Docs conflict with Netlify's wording, to refresh: see qualification section 5.
+2. **F2, 404.** A real 404 response is probably **not** covered by the `/404.html` rule: Netlify most likely matches header rules against the requested path, not the served file. Only a direct request for `/404.html` is then covered. Impact is low (static page, no inline code, no URL echo). To be recorded by Forge on a preview (H3); acceptance of any residual gap is Natty's. **Revision 5 status (2026-11-30):** the owner reported that an unmatched path returns only Netlify's own headers, with no custom headers. Natty closed F2 by explicit risk acceptance, not by coverage (qualification section 4). This does not establish that all 404 responses receive the intended custom security headers.
 3. **Uncovered paths (F3).** `/.DS_Store` (local, git-ignored; a folder-based deploy could publish it; Natty decides whether to exclude it), `/index` and `/404` aliases, and trailing-slash, case-variant and `//` forms of page paths and worker paths. Add alias rules only if Part B shows they are reachable.
 4. **Fail-open, in general.** Any path no rule names, or that a rule fails to match for the reasons above, is served with no CSP and no companion headers, and nothing in normal use shows it. The control is the route-coverage check (Part A offline on every change, Part B on a preview), which Forge runs. Cipher does not run or verify it.
 5. **Other residuals from Revision 4 are unchanged:** same-origin `connect-src 'self'` on the scan page and the OCR worker (F5, a same-origin GET channel), the unverified OpenCV binary running with `'unsafe-eval'`, unconfirmed behavior of a CSP header on script responses (S16), worker storage reach, and Chrome-only coverage.
 
-Still required before anything is called done: a cipher-review of this reconciliation and the F3 rule, Forge's Part A run (it will also byte-compare the spec and `netlify.toml`), and Natty's decision on status, risk acceptance and any deploy preview.
+Still required before anything is called done (as written 2026-11-25; Revision 5 note: the review, the Part A run and Natty's status and risk decisions have since happened, with the results and gaps recorded in the qualification section, and none of them is a Forge verification of the hosted site): a cipher-review of this reconciliation and the F3 rule, Forge's Part A run (it will also byte-compare the spec and `netlify.toml`), and Natty's decision on status, risk acceptance and any deploy preview.
 
 ## Context
 
@@ -151,7 +274,7 @@ Question: how can ScamShield run OpenCV.js without weakening the page CSP?
 - `'wasm-unsafe-eval'` allows only Wasm compilation. `'unsafe-eval'` allows JS eval and Wasm and overrides it (MDN script-src; **[UNCONFIRMED]**, summary only). Both options need at least `'wasm-unsafe-eval'` in the worker.
 - A worker's policy comes from its own script response. WHATWG "run a worker" builds the worker global scope's policy container from the response, then runs CSP initialization; "Blocked" becomes a network error (workers.html, lines 1573-1577). The creator's policy governs only whether the worker may be created (`worker-src`). Local schemes (`blob:`, `data:`) copy the creator's policy. The cited text does not state the no-header case, so a worker response with no CSP header **appears not to be covered by the page's CSP**; test 3 decides, per browser. **[UNCONFIRMED]** for the creator-versus-response split (reviewer's understanding, not read by Cipher).
 - A CSP header on a response that is only used through `<script>`, a module import or `importScripts` is, to the reviewer's understanding, ignored by the browser. **[UNCONFIRMED]**. The "if run as a worker" policy below relies on this; tests 8 and 14 must show the app still works.
-- Netlify `_headers`: wildcards match within a path segment, placeholders exclude `/` (docs lines 261-264). Same-name headers are "concatenated into a single header" (line 275). Unconfirmed: the separator (`,` or `;`), precedence between overlapping rules, whether `_headers` and `netlify.toml` combine, and whether query strings, case variants, `//` or percent-encoded paths still match. See "Netlify rules".
+- Netlify `_headers`: wildcards match within a path segment, placeholders exclude `/` (docs lines 261-264). Same-name headers are "concatenated into a single header" (line 275). Unconfirmed: the separator (`,` or `;`), precedence between overlapping rules, whether `_headers` and `netlify.toml` combine, and whether query strings, case variants, `//` or percent-encoded paths still match. See "Netlify rules". **Revision 5 note (2026-11-30, docs conflict to refresh):** the owner's hosted observation shows a rule with `*` matching nested paths at depths 2 and 3. That observation controls for the tested paths only; it does not settle the documentation question, and Netlify's page was not re-read.
 - `worker-src` fallback: when absent, the browser falls back to `child-src`, then `script-src`, then `default-src` (MDN `worker-src`; CSP3 1.3). So a worker policy without `worker-src` lets same-origin worker scripts start via `script-src 'self'`. Whether a worker's own policy governs workers it starts is suggested by CSP3 4.2 / 4.2.6 but **[UNCONFIRMED]** until test 12 runs. Only the first 100,000 of about 317,000 characters of CSP3 were read.
 - CSP3 directive parsing: the reviewer's understanding is that a repeated directive within one policy string is ignored and the first wins. **[UNCONFIRMED]**; matters if Netlify joins same-name headers with `;` (see M5 under "Netlify rules").
 
@@ -317,7 +440,7 @@ With the worker CSP the worker cannot use the network directly or nest workers. 
 
 ## Risk acceptance wording for Natty (L1)
 
-The earlier framing (an unsigned binary with `'unsafe-eval'`) pointed at the wrong risk: a malicious binary needs no `eval`, because it already is code. Proposed wording (not accepted):
+The earlier framing (an unsigned binary with `'unsafe-eval'`) pointed at the wrong risk: a malicious binary needs no `eval`, because it already is code. Proposed wording (not accepted). **Revision 5 note: see section 1.**
 
 > I accept that, until replaced by a self-built OpenCV, every screenshot's pixels are processed by a 15.9 MB file of unverified build origin that we cannot audit. It runs with dynamic code allowed, and it can read and write this site's browser storage. It is held back from the network only by response headers whose correct application on Netlify must be confirmed by Forge on each deploy.
 
@@ -366,7 +489,7 @@ Test delta against the previous list: 6 revised; 12 extended (realistic attack p
 ## Open questions
 
 1. Does embind under Emscripten 3.1.54+/4.0.20+ build free of `new Function` with `DYNAMIC_EXECUTION=0`? Does the flag reach the link step?
-2. Will Natty accept the Option 2 risk (wording above), and for which scope and duration?
+2. Will Natty accept the Option 2 risk (wording above), and for which scope and duration? *(Revision 5: answered 2026-11-30 by Natty's decisions in the qualification section; the question is kept as history.)*
 3. How does Netlify join same-name headers, handle overlapping rules, and combine `_headers` with `netlify.toml`? Test 8.
 4. Is a 15.86 MB first load acceptable?
 5. Licence and notice requirements for vendoring.
@@ -378,6 +501,8 @@ Test delta against the previous list: 6 revised; 12 extended (realistic attack p
 
 ## Recommendation (proposed, not a decision)
 
+> **Revision 5 note (2026-11-30):** Natty has since authorized Option 2 for the Computer Vision Edition with the scope, review date and expiry in the qualification section (production included, which differs from "development and preview only" in item 1). The test conditions in item 1 were not all met: see the criterion table (unmet, partly met and not-run items remain). The recommendation text below is kept as history.
+
 > **Revision 4 note:** Natty chose Option 2 with safeguards on 2026-11-25 and approved moving worker files into separate directories and Atlas adding the rules. The ADR is still Proposed; the "development and preview only until..." gate in item 1 and the risk-acceptance wording remain for Natty. Item 5 now points to `docs/security/headers-spec.md` (the narrative `docs/security/headers.md` is still not written).
 
 1. **Option 2 for development and preview only** until Forge records tests 1-9, 11, 12 and 14-18 with local harness and Netlify evidence, a new cipher-review of this revision is recorded, and Natty accepts the reworded risk. If tests 1, 3, 6, 8, 12 or 14 fail, do not proceed.
@@ -388,16 +513,18 @@ Test delta against the previous list: 6 revised; 12 extended (realistic attack p
 
 ## Approvals needed (Natty)
 
-- [ ] New cipher-review pass of this revision
-- [ ] Accept this ADR (move from Proposed)
-- [ ] Risk acceptance, using the reworded statement above
-- [ ] Scope of Option 2: previews and development only, or production, and for how long before Option 1 replaces it
-- [ ] Approval for a deploy preview or Netlify connection for tests 8 and 14, including test-only fixtures there
-- [ ] Approval to install emsdk / pinned toolchain for the Option 1 spike
-- [ ] Whether residual same-origin storage access is acceptable under Option 2, or waits for a worker-isolation ADR
-- [ ] Moving the worker entry to its own directory (Vera's code) to simplify the Netlify rules
-- [ ] Approval for Atlas to add header rules
-- [ ] Approval to vendor the binary into the repo (after licence check)
+Revision 5 (2026-11-30): ticked only where Natty's own decision is recorded in the qualification section. Unticked items have no such recorded decision in this ADR; each note says what is known.
+
+- [ ] New cipher-review pass of this revision (note: the 2026-11-30 acceptance review is not a review of Revision 5 or of this list; a pass of Revision 5 is still needed)
+- [x] Accept this ADR (move from Proposed): "Accepted with qualification", Natty, 2026-11-30
+- [x] Risk acceptance: Natty accepted the underlying CR-1 risk with her clarification (qualification section 1), not as the verbatim wording above, 2026-11-30
+- [x] Scope of Option 2: v1.0.0 Computer Vision Edition and its production, development and verification environments; effective 2026-11-30; progress review by 2027-02-28; expiry 2027-03-31 or a validated self-built OpenCV, whichever is first (qualification section 2)
+- [ ] Approval for a deploy preview or Netlify connection for tests 8 and 14, including test-only fixtures there (note: the owner performed hosted observations on a private deployment; this ADR records no separate approval of fixtures or previews, and that is not an approval)
+- [ ] Approval to install emsdk / pinned toolchain for the Option 1 spike (not given; replacement of Option 2 still needs it)
+- [x] Whether residual same-origin storage access is acceptable under Option 2, or waits for a worker-isolation ADR: accepted for v1 as the named, time-limited CR-2 residual; Test 16 NOT RUN; no erasure claim; the next security-architecture milestone addresses it (qualification section 3)
+- [x] Moving the worker entry to its own directory (Vera's code) to simplify the Netlify rules (approved 2026-11-25 per milestone record (owner decision recorded at the time); ticked 2026-11-30 during reconciliation, not a new approval. Recorded words, quoted in Revision 4 above: "Approve moving worker files into separate directories to isolate header policies." The layout exists.)
+- [ ] Approval for Atlas to add header rules (reconciliation 2026-11-30: no approval of this exact action is recorded in Natty's words, so it stays unticked. Revision 4 quotes her direction for the header design ("Option 2 approved with safeguards"), and the milestone record notes a header local-testing approval of 2026-11-25 as relayed by Orion, with her exact wording not quoted there. That covers local testing only, not a recorded approval for rules in the deployed configuration)
+- [ ] Approval to vendor the binary into the repo (after licence check) (note: not recorded in this ADR)
 
 ## Sources (checked 2026-11-21 unless noted; also listed in `knowledge/security/sources.md`)
 

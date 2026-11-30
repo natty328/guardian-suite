@@ -1,0 +1,46 @@
+# Untested issue form. Not run on GitHub yet.
+name: Accessibility feedback
+description: Something was hard or impossible to use.
+title: "Accessibility: "
+labels: ["accessibility", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Accessibility feedback is welcome. The project targets WCAG 2.2 AA and does not claim to meet it. Please use made-up data only.
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried to do
+    validations:
+      required: true
+  - type: textarea
+    id: hard
+    attributes:
+      label: What was hard or impossible
+    validations:
+      required: true
+  - type: input
+    id: assistive-tech
+    attributes:
+      label: Assistive technology and version
+      description: For example, a screen reader, magnifier, voice control, switch or keyboard only.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, version and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: help
+    attributes:
+      label: What would help
+  - type: checkboxes
+    id: synthetic-data
+    attributes:
+      label: Made-up data only
+      options:
+        - label: I did not include real messages, screenshots, credentials, authentication codes or personal details.
+          required: true

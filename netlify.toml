@@ -1,34 +1,25 @@
 # Guardian Suite: static site, no build step (ADR-0001).
 #
-# LOCAL TESTING ONLY - NOT APPROVED FOR DEPLOYMENT.
-# Natty (2026-11-25) authorized applying Cipher's header spec here for local
-# implementation and verification only. This is not acceptance of the header
-# content and not authorization to deploy.
+# Status: deployed from main@60eedd8 to a private Netlify site. The header
+# architecture is governed by docs/adr/0002-opencv-js-csp-strategy.md
+# (ADR-0002, Accepted with qualification on 2026-11-30). Per Natty, headers
+# must be confirmed by Forge after each deployment.
 #
-# Header rules: docs/security/headers-spec.md (Cipher, 2026-11-25), which
-# implements ADR-0002 Revision 4 (Option 2 with safeguards; ADR status: Proposed).
 # Design: every path matches exactly ONE rule and each rule carries its complete
 # header set. There is deliberately NO "/*" rule and no _headers file.
-# Directive values are copied byte for byte from the spec. Do not edit them here;
-# change the spec first (Cipher), then a cipher-review pass.
+# The design reasoning is in ADR-0002. Do not edit them here without
+# updating the ADR and getting a security review.
 #
-# Deviations from the spec's paste block (both path-only, approved via Orion):
-#   1. OCR worker moved to /workers/tesseract/worker.min.js (Atlas layout). It
-#      gets the spec's W-OCR policy unchanged; the spec's rule for
-#      /vendor/tesseract/worker.min.js is not used (that file no longer exists).
-#      The other /vendor/tesseract/ rules are unchanged. The OpenCV worker is
-#      /workers/opencv/opencv-worker.js under the spec's /workers/opencv/* rule.
-#   2. Added an exact "/404.html" rule with the spec's P-STATIC header set
-#      (identical to the other static pages without connect-src).
-#
-# F3 (Natty, 2026-11-25): added an exact "/vendor/THIRD-PARTY-NOTICES.md" rule
-# with the INERT-ASSET header set, identical to the "/vendor/README.md" rule.
-# Cipher added the same rule to the spec and ADR-0002 (Revision 4.1) on 2026-11-25.
+# Notes on specific rules:
+#   - The OCR worker is served from /workers/tesseract/worker.min.js and the
+#     OpenCV worker from /workers/opencv/opencv-worker.js.
+#   - An exact "/404.html" rule carries the same header set as the other static
+#     pages.
+#   - An exact "/vendor/THIRD-PARTY-NOTICES.md" rule carries the same header set
+#     as the "/vendor/README.md" rule.
 #
 # Rule count: 25 [[headers]] blocks (13 HTML pages, 2 worker entries,
 # 4 INERT-SCRIPT, 6 INERT-ASSET).
-#
-# Status: implemented, untested, unreviewed (cipher-review and Forge pending).
 
 [build]
   publish = "public"
@@ -144,7 +135,7 @@
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), display-capture=(), browsing-topics=()"
 
-# Deviation 2 (approved by Natty 2026-11-25): custom 404 page, P-STATIC, exact path.
+# Custom 404 page, P-STATIC, exact path.
 [[headers]]
   for = "/404.html"
   [headers.values]
@@ -189,7 +180,7 @@
     Referrer-Policy = "no-referrer"
     Cross-Origin-Resource-Policy = "same-origin"
 
-# OCR worker (Tesseract.js 7.0.0): Wasm yes, eval no, same-origin fetch for language data only.
+# OCR worker (Tesseract.js 7.0.0): Wasm yes, eval no, same-origin fetch intended for language data; the policy permits any same-origin fetch.
 [[headers]]
   for = "/workers/tesseract/worker.min.js"
   [headers.values]
@@ -248,7 +239,7 @@
     Referrer-Policy = "no-referrer"
     Cross-Origin-Resource-Policy = "same-origin"
 
-# F3 (Natty, 2026-11-25): licence notices file, same INERT-ASSET set as above.
+# Licence notices file, same INERT-ASSET set as above.
 [[headers]]
   for = "/vendor/THIRD-PARTY-NOTICES.md"
   [headers.values]

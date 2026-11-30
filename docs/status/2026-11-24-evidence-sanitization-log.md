@@ -9,7 +9,7 @@ Performed by: Forge. Independent review: pending (cipher-review).
 Scope: exactly 14 files in docs/status/. Only the path substitutions below and one notice line per file. No other change.
 
 ## Private backup
-Location (outside the repo): `USER_HOME/Documents/guardian-suite-private/evidence-originals-2026-11-24/`
+Location (outside the repo): a private backup folder
 Contents: the 14 original files (cp -p, original names) and `sanitization.diff` (unified diff, original vs sanitized, for the reviewer). The diff contains the original paths and must never enter the repo.
 
 ## Replacement rules (literal strings, applied in this order)

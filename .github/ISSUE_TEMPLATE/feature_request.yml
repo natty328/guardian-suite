@@ -1,0 +1,33 @@
+# Untested issue form. Not run on GitHub yet.
+name: Feature request
+description: An idea to improve Guardian Suite.
+title: "Idea: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. Guardian Suite describes warning signs and does not give verdicts, so please do not ask for results that say something is safe or that it is a scam. This project accepts feedback and issues only for v1.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem you want solved
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who it would help
+  - type: checkboxes
+    id: synthetic-data
+    attributes:
+      label: Made-up data only
+      options:
+        - label: I did not include real messages, screenshots, credentials, authentication codes or personal details.
+          required: true

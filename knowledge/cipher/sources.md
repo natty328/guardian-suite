@@ -41,7 +41,7 @@ Added 2026-11-24 (no page fetched):
 | S18 | Which code points are invisible, format, filler, variation-selector or tag characters (U+00AD, 034F, 115F, 180B-180F, 2028-2029, 2060-206F, 3164, FE00-FE0F, FFA0, FFF9-FFFB, 1D173-1D17A, E0000-E007F, E0100-E01EF) | Unicode Standard / UnicodeData and DerivedCoreProperties (Default_Ignorable_Code_Point), `https://www.unicode.org/` | **Unconfirmed.** General knowledge plus review finding F1; not read against the primary text. Confirm before treating the list as complete. |
 | S19 | Under the `u` flag a regex matches code points, so astral ranges work and a lone surrogate matches `[\uD800-\uDFFF]` while a valid pair does not | MDN, JavaScript regular expressions (unicode flag) | **Unconfirmed** from the page; behavior seen once in macOS JavaScriptCore on 2026-11-24 (developer check, not Forge evidence). |
 
-Added 2026-11-25 for ADR-0002 Revision 4 and `docs/security/headers-spec.md` (all read with the fetch tool: summaries, not raw text, so marked **[UNCONFIRMED]**; no project data in any request):
+Added 2026-11-25 for ADR-0002 Revision 4 and `docs/security/headers-spec.md` (retained privately) (all read with the fetch tool: summaries, not raw text, so marked **[UNCONFIRMED]**; no project data in any request):
 
 | ID | Title | URL | Version | Supports |
 |---|---|---|---|---|
@@ -57,7 +57,14 @@ Added 2026-11-25 for ADR-0002 Revision 4.1 and the `headers-spec.md` reconciliat
 | ID | Claim | Source | Status |
 |---|---|---|---|
 | S25 | Language-data artifact: official tesseract-ocr/tessdata `eng.traineddata`, tag 4.1.0, Apache-2.0, 23,466,654 bytes raw, 10,838,384 bytes gzipped, replaces the earlier `4.0.0_best_int` file | `public/vendor/README.md` (Atlas's provenance record). Cipher did not recompute hashes or re-read the upstream repository. | **Unconfirmed by Cipher**; Atlas's record only. |
-| S26 | Findings F1 (wildcard depth), F2 (404 coverage), F3 (uncovered paths) and F4 (ADR drift) | `docs/status/2026-11-25-security-review-headers-deps-d4.md` (security review by cipher-review, not test evidence) | F1 and F2 **suspected**, unconfirmed until a hosted preview (not authorized). The "`*` matches within a path segment" reading rests on S20 (summary only). |
+| S26 | Findings F1 (wildcard depth), F2 (404 coverage), F3 (uncovered paths) and F4 (ADR drift) | `docs/status/2026-11-25-security-review-headers-deps-d4.md` (retained privately; security review by cipher-review, not test evidence) | F1 and F2 **suspected**, unconfirmed until a hosted preview (not authorized). The "`*` matches within a path segment" reading rests on S20 (summary only). |
+
+Status notes added 2026-11-30 (no page fetched; the entries above are kept unchanged as history):
+
+- **ADR-0002 status:** now Accepted with qualification (Natty, 2026-11-30), with time limits (progress review by 2027-02-28, expiry 2027-03-31 or a validated self-built OpenCV). Any "Proposed" wording above reflects the date it was written. The acceptance is not a privacy verification.
+- **S20 (Netlify Headers), docs conflict about Netlify wildcard matching (noted in the ADR):** S20's reading that `*` matches "inside a path segment" **conflicts with an owner-reported hosted observation** of the expected header set at depths 2 and 3 (six tested paths: three nested script paths under `/js/`, `/vendor/opencv/opencv.js`, one `relaxedsimd-lstm` core, `/vendor/tesseract/lang/eng.traineddata.gz`). The observation controls for those tested paths only; it does not settle what the documentation means. The `simd-lstm` and plain `lstm` cores and other nested paths were not tested. Netlify's page has not been re-read since 2026-11-25, so S20 stays **[UNCONFIRMED]** and the conflict is open for a re-read (needs no project data in the request). The other S20 "not stated" items (precedence, `_headers` versus `netlify.toml`, trailing slash, 404 headers) remain unconfirmed in the docs.
+- **S26:** F1 is no longer only "suspected": confirmed by owner report for the tested paths above, not extrapolated. F2: a hosted unmatched path returned only Netlify's own headers; Natty closed it by explicit risk acceptance, not by coverage. Neither is agent-executed or Forge-verified, and a 404 under another directory rule (for example `/workers/opencv/*`) is inferred and untested.
+- **S24, S25, S13 to S17:** unchanged and still unconfirmed by Cipher (S24 awaits Forge tests H6 and H7; S25 is Atlas's record; the owner-reported hosted run does not replace them).
 
 S3 to S10 come from the Sources list in [ADR-0002](../../docs/adr/0002-opencv-js-csp-strategy.md), which also says Emscripten's ChangeLog and `libembind.js` were fetched but are not relied on.
 

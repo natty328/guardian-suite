@@ -6,7 +6,7 @@ Redaction: in the pasted output only, the macOS username is shown as `<username>
 
 Environment: Darwin 25.3.0 arm64; git 2.39.5 (Apple Git-154); repo `USER_HOME/Documents/guardian-suite`; HEAD = `feat/mvp-core` = 21242f1a0857724c48d81452e4074a24307afe31. Read-only git only (no add/commit/checkout/reset/gc/prune/reflog expire/push/update-ref). `GIT_TERMINAL_PROMPT=0`.
 
-Names used: O = ff73c0befd1318152c7cc2f8f03c208b9cd0d89a, NEW = 21242f1a0857724c48d81452e4074a24307afe31, P = `USER_HOME/Documents/guardian-suite-private/history-backup-2026-11-24`.
+Names used: O = ff73c0befd1318152c7cc2f8f03c208b9cd0d89a, NEW = 21242f1a0857724c48d81452e4074a24307afe31, P = a private backup folder.
 
 ## A. H1 verification
 
@@ -93,7 +93,7 @@ e152066 docs/academic-deliverables@{2}: branch: Created from HEAD
 ### A6 recovery bundle (PASS)
 ```
 $ git bundle verify "P/pre-h1-all-refs.bundle"
-USER_HOME/Documents/guardian-suite-private/history-backup-2026-11-24/pre-h1-all-refs.bundle is okay
+a private backup folder/pre-h1-all-refs.bundle is okay
 The bundle contains these 5 refs:
 ff73c0befd1318152c7cc2f8f03c208b9cd0d89a refs/heads/docs/academic-deliverables
 ff73c0befd1318152c7cc2f8f03c208b9cd0d89a refs/heads/feat/mvp-core
