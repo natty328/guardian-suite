@@ -24,9 +24,9 @@ This repository is not open source. Public availability of the code does not gra
 
 There is no promised response time. Issues are reviewed as resources permit.
 
-## Use made-up data only
+## Use synthetic data only
 
-Never post real messages, screenshots, credentials, authentication codes, personal details or links from real suspicious messages. Use made-up names and numbers and `example.test` addresses. The issue forms ask you to confirm this.
+Never post real messages, screenshots, credentials, authentication codes, personal details or links from real suspicious messages. Use fictional names and numbers and `example.test` addresses. The issue forms ask you to confirm this.
 
 ## Security or privacy concerns
 

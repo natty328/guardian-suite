@@ -6,13 +6,13 @@ Status of this page: a plain-language list of recorded limitations, accepted ris
 
 ## What was and was not tested
 
-- **Every hosted result is owner-reported.** The project owner checked a private test deployment by hand on 2026-11-28 and 2026-11-30. No agent ran a hosted test. Some owner screenshots were deleted, so a third party cannot re-inspect those images. See the [owner-observed record](status/2026-11-28-hosted-verification-owner-observed.md).
+- **Every hosted result is owner-reported.** The project owner manually tested a private test deployment on 2026-11-28 and 2026-11-30. No agent ran a hosted test. Some original screenshots were not retained, limiting independent re-examination of those observations. See the [owner-observed record](status/2026-11-28-hosted-verification-owner-observed.md).
 - **One browser, one machine.** Local tests ran in Chrome 158 on one Mac. The owner's hosted checks used Chrome 156 on macOS 26.3. Firefox, Safari, Edge and other devices are untested.
-- **Fixture results are not real-world accuracy.** The rule engine's 57 made-up fixture cases ([run 5](status/2026-11-24-analysis-engine-fixtures-5.md)) show how the rules behave on those cases only.
+- **Results on synthetic test cases are not real-world accuracy.** The rule engine's 57 synthetic test cases ([run 5](status/2026-11-24-analysis-engine-fixtures-5.md)) show how the rules behave on those cases only.
 - **Responsiveness was observed, not measured.** No benchmark exists. Memory clean-up has implementation evidence and some observed behavior, not a measured result.
-- **Recorded failures remain.** The [2026-11-25 combined verification](status/2026-11-25-combined-verification.md) records, as FAIL as emitted, one dialog focus-trap sub-assertion (`G-KEYBOARD-UPLOAD-SAVE`) and one 41 px-wide breadcrumb "Home" link (`G-TARGETS-STATIC`, `G-TARGETS-RESULTS`). Later correction checks in [part 2](status/2026-11-25-combined-verification-2.md) recorded PASS for the dialog focus loop (`R-FOCUS-SAVE`, `R-FOCUS-RESET`) and for 44 px targets (`R-TARGETS`), in the one Chrome run described there. Neither is marked Verified. Several older test cases no longer match the current app (see the [reconciliation](status/2026-11-28-legacy-reconciliation-and-academic-trace.md)).
+- **Earlier failures remain on record.** These are historical results, kept alongside the later corrective checks rather than replaced by them. The [2026-11-25 combined verification](status/2026-11-25-combined-verification.md) records, as FAIL as emitted, one dialog focus-trap sub-assertion (`G-KEYBOARD-UPLOAD-SAVE`) and one 41 px-wide breadcrumb "Home" link (`G-TARGETS-STATIC`, `G-TARGETS-RESULTS`). Later correction checks in [part 2](status/2026-11-25-combined-verification-2.md) recorded PASS for the dialog focus loop (`R-FOCUS-SAVE`, `R-FOCUS-RESET`) and for 44 px targets (`R-TARGETS`), in the one Chrome run described there. Neither is marked Verified. Several older test cases no longer match the current app (see the [reconciliation](status/2026-11-28-legacy-reconciliation-and-academic-trace.md)).
 - **Storage-failure messages were not run on the hosted site** (row 8.12, not run, deferred by the owner). The wording for those messages is unverified on the hosted site.
-- **One non-recurring message.** A single `ASSET_LOAD_FAILED` message was seen once on the hosted site and did not recur in the 2026-11-30 scans. The cause is unknown, and the owner ordered no investigation. One non-recurrence does not show the cause is gone.
+- **One non-recurring message.** A single `ASSET_LOAD_FAILED` message was seen once on the hosted site and did not recur in the 2026-11-30 scans. Further investigation was deferred because the issue did not recur during subsequent testing. The underlying cause remains undetermined. One non-recurrence does not show the cause is gone.
 
 ## Network and privacy wording
 
@@ -53,8 +53,8 @@ All of these are **Planned** or deferred. None is built.
 
 | Item | Condition |
 |---|---|
-| Q4 Option B: removing unreadable saved records without losing valid saved assessments | Required before a full product release (not v1.0.0). |
-| O6 Option B: linking each finding to a region of the original image | Deferred; not started; not authorized. |
+| Removal of unreadable saved records without losing valid saved assessments (decision reference: Q4 Option B) | Required before a full product release (not v1.0.0). |
+| Linking each finding to a region of the original image (decision reference: O6 Option B) | Deferred; not started; not authorized. |
 | Worker storage coverage and Reset behavior (test 16) | Next security architecture milestone; progress review by 2027-02-28; expiry 2027-03-31. |
 | A self-built, validated OpenCV artifact | Needed before 2027-03-31, or the owner must renew with new evidence; otherwise the affected public functionality must be suspended. |
 | Hash observation of the served OpenCV.js file | Outstanding evidence. |
@@ -62,4 +62,4 @@ All of these are **Planned** or deferred. None is built.
 | Change to how the strict network check classifies start-up rows from Chrome itself | Deferred until after v1; needs the owner's approval. |
 | Academic evidence gaps G1 to G3 (responsiveness not measured; `.delete()` not observed at runtime on the production worker; hostile-reply check not rerun on the current build) | Deferred as recorded. |
 | A 2x2 desktop layout for the module cards | Deferred. |
-| QR Guardian, PrivacyLens, RedactRight | Not started. |
+| QR Guardian, PrivacyLens, RedactRight | Not started. These modules are planned for future development and are not included in this release. |

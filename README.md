@@ -35,7 +35,7 @@ Privacy is a guiding value of Guardian Suite, alongside accessibility, transpare
 
 The first module is **ScamShield**. ScamShield reads the screenshot you choose and lists the warning signs it noticed. It also says what it could not read or check, and suggests what you could do next. It describes signs. It does not tell you that something is safe or that it is a scam.
 
-QR Guardian, PrivacyLens and RedactRight are **Planned** modules. None of them exists yet.
+QR Guardian, PrivacyLens and RedactRight are **Planned** modules. These modules are planned for future development and are not included in this release.
 
 Guardian Suite is also a cybersecurity and engineering portfolio project. It was designed and directed by one person and built with a team of AI specialists, with recorded evidence and stated limits. See [Human-led, AI-assisted engineering](#human-led-ai-assisted-engineering).
 
@@ -45,7 +45,7 @@ Guardian Suite is also a cybersecurity and engineering portfolio project. It was
 |---|---|---|
 | **Someone who wants to check a screenshot** | [What ScamShield does](#what-scamshield-does). The live site is available after public launch. | [How ScamShield works](#how-scamshield-works), [known limitations](#known-limitations) |
 | **A technical reviewer** | [How ScamShield works](#how-scamshield-works) and the [architecture notes](docs/architecture/) | [Decision records](docs/adr/), [security policy](SECURITY.md), [verification overview](docs/verification.md) |
-| **A prospective employer or recruiter** | [Human-led, AI-assisted engineering](#human-led-ai-assisted-engineering) and the [engineering philosophy](docs/engineering-philosophy.md) | [Verification at a glance](#verification-at-a-glance), [limitations](docs/limitations.md), [the creator](#creator-and-project-lead) |
+| **A prospective employer or recruiter** | [Human-led, AI-assisted engineering](#human-led-ai-assisted-engineering) and the [engineering philosophy](docs/engineering-philosophy.md) | [Verification at a glance](#verification-at-a-glance), [limitations](docs/limitations.md), [the creator](#creator--project-lead) |
 | **An academic evaluator** | [Academic evaluation guide](docs/assignment/README.md) | [Requirements checklist](docs/assignment/requirements-checklist.md), [grader walkthrough](docs/assignment/README.md#grader-walkthrough-about-10-minutes-desktop-chrome), [verification overview](docs/verification.md) |
 
 ## What ScamShield does
@@ -54,8 +54,8 @@ You choose a screenshot, for example a text message, an email or a QR code. Scam
 
 - It describes **signs**. It does not give verdicts about whether something is trustworthy or harmful.
 - By design, text and web addresses found in an image are shown as plain text and are not clickable. This is a design rule; the related recorded results and their limits are in the [verification overview](docs/verification.md).
-- Saving is your choice, through **Save assessment**. Wording approved by the owner for this: "Assessments are not saved automatically." What a saved record holds is listed in the [storage inventory](docs/storage/inventory.md).
-- A **practice example** (a made-up image) is included. Practice assessments cannot be saved.
+- Saving is your choice, through **Save assessment**. The approved user-facing wording for this is: "Assessments are not saved automatically." What a saved record holds is listed in the [storage inventory](docs/storage/inventory.md).
+- A **practice example** (a synthetic image) is included. Practice assessments cannot be saved.
 - **My assessments** lists what you saved, lets you delete one, and has **Reset app data** to delete all of them.
 
 ## See it
@@ -68,7 +68,7 @@ Both appearances are complete designs, chosen with the Appearance menu or by you
 
 <img src="docs/assets/readme/screenshots/scamshield-upload.png" width="800" alt="ScamShield upload page. A dashed area invites you to choose an image or try a practice example, and says PNG, JPEG or WebP up to 10 MB are supported. A line below says assessments are not saved automatically.">
 
-<sub>The upload page. All screenshots here use made-up content.</sub>
+<sub>The upload page. All screenshots here use synthetic content.</sub>
 
 <img src="docs/assets/readme/screenshots/a1-processing.png" width="800" alt="ScamShield processing screen, part-way through a run. Three steps are marked Done, 'Reading the text' is marked In progress and 'Checking for warning signs' is marked Waiting.">
 
@@ -76,7 +76,7 @@ Both appearances are complete designs, chosen with the Appearance menu or by you
 
 <img src="docs/assets/readme/screenshots/a2-practice-result.png" width="800" alt="ScamShield result for the bundled practice example, with the headline 'Strong warning signs'. A short plain-language summary and the first warning sign noticed follow.">
 
-<sub>The result for the bundled practice example (a made-up image).</sub>
+<sub>The result for the bundled practice example (a synthetic image).</sub>
 
 <img src="docs/assets/readme/screenshots/a3-technical-details.png" width="800" alt="The 'How we looked at your image' section of the technical details, showing three images labelled Original, Grayscale and What the text reader saw.">
 
@@ -153,11 +153,13 @@ Other implementation notes:
 - Saved assessments go to the browser's IndexedDB (database `scamshield`, store `savedResults`) only when you choose Save. Reset removes saved assessments and keeps the appearance preference.
 - The assessment engine (`public/js/analysis/`) is frozen: eight files whose SHA-256 hashes are checked at the start and end of each milestone.
 
+**Languages in this repository.** Guardian Suite's deployed application is built with JavaScript, HTML and CSS. The repository also contains Python-based engineering and verification tooling (test harnesses and a local-only development server), along with Swift tooling used to generate synthetic demonstration and test images. GitHub's language breakdown reflects the repository as a whole, rather than only the deployed application.
+
 ## Safeguards and limits
 
 These are design rules and recorded results, not guarantees.
 
-- Text found in images is shown as plain text, not as markup. Web addresses found in images are not clickable. The related owner wording is only conditionally approved (see the [wording record](docs/privacy/d4-owner-decision-2026-11-25.md)).
+- Text found in images is shown as plain text, not as markup. Web addresses found in images are not clickable. The approved wording for this statement is only conditional (see the [wording record](docs/privacy/d4-owner-decision-2026-11-25.md)).
 - Saving is your choice. "Assessments are not saved automatically."
 - Your browser may keep traces outside the app's control; browser site settings can clear more. Guardian Suite manages its own saved assessments, but your browser and operating system may retain other information independently. Reset app data is not designed to securely erase all traces of activity from your device.
 - Network result, from the strict network check ([report](docs/status/2026-11-26-c2-final-rerun.md)):
@@ -171,12 +173,12 @@ These are design rules and recorded results, not guarantees.
 
 Detail, classifications and links: [verification overview](docs/verification.md).
 
-- **Manual hosted testing (owner-performed).** On 2026-11-28 and 2026-11-30 the project owner checked a private test deployment by hand in Chrome (revision `main@60eedd8`). Of 91 checklist rows, 80 are recorded as owner-reported passes, 6 as observations, 4 as owner decisions and 1 as not run. No agent ran a hosted test, and these results were not independently reproduced.
-- **Automated testing (agent-executed, local).** Forge, the project's testing agent, ran scripted checks against a local copy. Results are mixed, and the failures are recorded. Rule-engine run 5 used 57 made-up fixture cases with "FAIL list: none"; that is not real-world detection accuracy. An automated accessibility scan found 0 violations in 40 runs; that is not accessibility clearance.
-- **Security review.** An independent AI reviewer (not an external human audit) reviewed the header design. Its opinions are not test results and are kept private. The risks the owner accepted are described in [ADR-0002](docs/adr/0002-opencv-js-csp-strategy.md).
+- **Manual hosted testing (owner-performed).** On 2026-11-28 and 2026-11-30 the project owner manually tested a private test deployment in Chrome (revision `main@60eedd8`). Of 91 checklist rows, 80 are recorded as owner-reported passes, 6 as observations, 4 as owner decisions and 1 as not run. No agent ran a hosted test, and these results were not independently reproduced.
+- **Automated testing (agent-executed, local).** Forge, the project's testing agent, ran scripted checks against a local copy. Results are mixed, and the failures are recorded. Some earlier failures were followed by separate corrective checks that recorded passes; the earlier results are kept as historical records. Rule-engine run 5 used 57 synthetic test cases with "FAIL list: none"; that is not real-world detection accuracy. An automated accessibility scan found 0 violations in 40 runs; that is not accessibility clearance.
+- **Security review.** An independent AI reviewer (not an external human audit) reviewed the header design. The result is a structured AI-assisted assessment of security risks, implementation gaps and residual risks. It is not a test result, and the review files are kept private. The risks the owner accepted are described in [ADR-0002](docs/adr/0002-opencv-js-csp-strategy.md).
 - **Still outstanding.** The strict network check is FAIL. The file hash of the OpenCV.js copy actually served has not been observed. Headers must be re-checked after every deployment. A check as an unauthenticated public visitor is still to be done. Induced storage-failure messages were not run on the hosted site.
 
-Forge has not marked any item as verified. The evidence records keep their exact internal classifications.
+Forge has not marked any item as verified. The linked evidence records use the exact classifications shown there.
 
 ## Known limitations
 
@@ -188,8 +190,8 @@ The full list, with links, is in [docs/limitations.md](docs/limitations.md). In 
 - The OpenCV.js file had its identity checked earlier against the official upstream OpenCV.js 5.1.0 release; this record does not re-establish that. Its build provenance has not been independently established, and its internal behavior has not been independently audited by this project.
 - An unmatched missing-page address carries the host's own headers only, with no custom security headers (owner-accepted). Wildcard header coverage was observed only for the tested paths.
 - Accessibility: one tester, VoiceOver, Chrome 156, macOS 26.3. This is not a WCAG conformance statement. The design **targets** WCAG 2.2 AA.
-- Unreadable saved records can be removed only by Reset app data in v1. Q4 Option B (removing unreadable saved records without losing valid saved assessments) is required before a full product release.
-- Fixture results are not real-world accuracy.
+- Unreadable saved records can be removed only by Reset app data in v1. Removal of unreadable saved records without losing valid saved assessments (decision reference: Q4 Option B) is required before a full product release.
+- Results on synthetic test cases are not real-world accuracy.
 
 ## Human-led, AI-assisted engineering
 
@@ -247,7 +249,7 @@ Two clarifications. Independent AI review is not an external human audit. And ac
 
 ## Documentation
 
-Four levels, from the product to the evidence. Nothing has been moved; these are reading paths.
+Four levels, from the product to the evidence. These are suggested reading paths through the existing folders.
 
 | Level | Purpose | Go to |
 |---|---|---|
@@ -279,17 +281,18 @@ The OpenCV.js and Tesseract.js files the app needs are under `public/vendor/`. T
 | v1.x | Compatible improvements and maintenance releases | **Planned**. |
 | v2.0.0 | Capstone Edition | **Planned**. The time-limited exception for the OpenCV.js file does not transfer to it. |
 
-Also **Planned**: the QR Guardian, PrivacyLens and RedactRight modules; Q4 Option B (removing unreadable saved records without losing valid saved assessments, required before a full product release); and O6 Option B (linking each finding to a region of the original image, deferred and not started). Release labels, the app's internal version string, the storage schema version and the frozen engine are four different things; see the [CHANGELOG](CHANGELOG.md).
+Also **Planned**: the QR Guardian, PrivacyLens and RedactRight modules; removal of unreadable saved records without losing valid saved assessments (decision reference: Q4 Option B; required before a full product release); and linking each finding to a region of the original image (decision reference: O6 Option B; deferred and not started). Release labels, the app's internal version string, the storage schema version and the frozen engine are four different things; see the [CHANGELOG](CHANGELOG.md).
 
-## Creator and project lead
+## Creator & Project Lead
 
-**Natty Martinez**
-Cybersecurity Student | AI Security | Networking
-AI-Assisted Engineering
-Miami Dade College
-Creator & Project Lead — Guardian Suite
-
-GitHub: [Natty328](https://github.com/Natty328) · LinkedIn: [www.linkedin.com/in/nastassia-m-08757b340](https://www.linkedin.com/in/nastassia-m-08757b340)
+**Natty Martinez**<br>
+Cybersecurity Student | AI Security | Networking<br>
+AI-Assisted Engineering<br>
+Miami Dade College<br>
+Creator & Project Lead — Guardian Suite<br>
+Product vision, requirements, engineering governance, security and privacy direction, design decisions, human oversight and project evaluation.<br>
+GitHub: https://github.com/Natty328<br>
+LinkedIn: https://www.linkedin.com/in/nastassia-m-08757b340
 
 ## Academic origins and acknowledgments
 

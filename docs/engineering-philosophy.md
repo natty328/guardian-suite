@@ -61,7 +61,7 @@ Milestone records, with a log of who handed what to whom, are in [docs/milestone
 - Failures stay recorded. A rerun does not erase an earlier run; both are kept.
 - Owner-performed manual testing and agent-executed testing are kept apart and labeled as such. See the [verification overview](verification.md).
 - Independent AI security reviews are kept private and are not presented as test results.
-- Test data is synthetic: made-up names, numbers and domains.
+- Test data is synthetic: fictional names, numbers and domains.
 
 ## What this page does not claim
 

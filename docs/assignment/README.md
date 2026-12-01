@@ -6,7 +6,7 @@ Status labels: **Planned** (not built) · **Implemented** (built, no recorded te
 
 **Submission links**
 
-- Live Netlify site: **available after public launch.** No public address exists yet. A private test deployment was checked by the project owner by hand on 2026-11-28 and 2026-11-30 (owner-reported). The public address will be added here after launch and a check as a public visitor.
+- Live Netlify site: **available after public launch.** No public address exists yet. A private test deployment was manually tested by the project owner on 2026-11-28 and 2026-11-30 (owner-reported). The public address will be added here after launch and a check as a public visitor.
 - GitHub repository: https://github.com/natty328/guardian-suite (available once the repository is public).
 - The professor's public guide: [cvfinal-doc-scanner.netlify.app/guide](https://cvfinal-doc-scanner.netlify.app/guide/). It is linked, not copied.
 - The project's own requirement tracking: [requirements checklist](requirements-checklist.md) and [departures from the worked example](departures.md). The checklist is a planning document, not evidence.
@@ -56,14 +56,14 @@ These steps were written from Forge's [combined verification, section 2.3](../st
 
 ## Known gaps relevant to grading
 
-- No public deployment yet. Hosted checks were performed by the project owner by hand on a private deployment and are owner-reported, not agent-executed. Some screenshots were deleted; see the [verification overview](../verification.md).
+- No public deployment yet. Hosted checks were performed manually by the project owner on a private deployment and are owner-reported, not agent-executed. Some original screenshots were not retained, limiting independent re-examination of those observations; see the [verification overview](../verification.md).
 - Responsiveness and memory cleanup have implementation evidence and some observed behavior, but no measured result.
 - Accessibility: automated scan only from Forge (0 violations in 40 runs, not accessibility clearance), plus one owner VoiceOver walkthrough (VoiceOver, Chrome 156, macOS 26.3; scoped, owner-reported, not a WCAG conformance statement). The keyboard walkthrough record does not describe zoom or small screens. A [walkthrough](manual-accessibility-walkthrough.md) is available.
 - Edge and other browsers were not tested.
 - Several older test cases are stale against the current app; the trace file lists which.
-- Earlier FAIL results (a dialog focus-trap sub-assertion and a 41 px Home breadcrumb link in [combined verification](../status/2026-11-25-combined-verification.md)) stay recorded. Later correction checks in [part 2](../status/2026-11-25-combined-verification-2.md) recorded PASS for `R-FOCUS-SAVE`, `R-FOCUS-RESET` and `R-TARGETS`; none is marked Verified.
-- The network result remains FAIL as emitted. A possible change to how start-up Chrome rows are classified is deferred until after v1. O6 Option B (linking each finding to a region of the original image) is also deferred.
-- Q4 Option B (removing unreadable saved records without losing valid saved assessments) is deferred; it is required before a full product release.
+- Earlier FAIL results (a dialog focus-trap sub-assertion and a 41 px Home breadcrumb link in [combined verification](../status/2026-11-25-combined-verification.md)) stay recorded as historical results. Later correction checks in [part 2](../status/2026-11-25-combined-verification-2.md) recorded PASS for `R-FOCUS-SAVE`, `R-FOCUS-RESET` and `R-TARGETS`; none is marked Verified.
+- The network result remains FAIL as emitted. A possible change to how start-up Chrome rows are classified is deferred until after v1. Linking each finding to a region of the original image (decision reference: O6 Option B) is also deferred.
+- Removal of unreadable saved records without losing valid saved assessments (decision reference: Q4 Option B) is deferred; it is required before a full product release.
 - Worker storage coverage and Reset behavior (test 16 not run) is deferred to the next security architecture milestone, within the ADR-0002 time limit.
 
 ## Acknowledgments

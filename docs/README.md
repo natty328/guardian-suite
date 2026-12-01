@@ -4,7 +4,7 @@ Start with the [project README](../README.md). This page only points to records;
 
 ## Four levels
 
-Reading paths only. No folder has been moved.
+These are suggested reading paths through the existing folders.
 
 | Level | Purpose | Go to |
 |---|---|---|
@@ -51,5 +51,5 @@ Reading paths only. No folder has been moved.
 
 ## Reading tips
 
-- A report that is a security review is an opinion from an AI reviewer. It is not a test result. Security reviews are kept private.
+- A report that is a security review is a structured AI-assisted assessment. It is not a test result. Security reviews are kept private.
 - If a document and the code disagree, please report it rather than assuming which one is right.

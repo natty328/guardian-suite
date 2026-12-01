@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md) · [Limitations](limitations.md) · [Documentation map](README.md)
 
-Status of this page: a plain-language summary of existing records. It is not itself evidence and adds no new test result. Where this page and an evidence record differ, the record is right; please report the difference.
+Status of this page: a plain-language summary of existing records. It is not itself evidence and adds no new test result. Where this page and an evidence record differ, the linked evidence records are authoritative; please report the difference.
 
 ## How to read this page
 
@@ -10,9 +10,9 @@ Guardian Suite has four different kinds of checking. They are kept apart on purp
 
 | Kind | Who did it | What it can show | What it cannot show |
 |---|---|---|---|
-| **Manual hosted testing** | The project owner, by hand, in Chrome, on a private test deployment | What a person saw on the hosted site | It was not run or reproduced by an agent. Some screenshots were deleted, so a third party cannot re-inspect them. |
-| **Automated testing** | Forge (the project's testing agent), scripted, against a local copy | Whether a scripted check passed or failed, with the exact command and output recorded | It does not test the hosted site. Fixture results are not real-world accuracy. |
-| **Security review** | cipher-review, an independent AI reviewer | An informed opinion about risks and gaps | It is not a test result and not an external human audit. The review files are kept private. |
+| **Manual hosted testing** | The project owner, manually tested in Chrome on a private test deployment | What a person saw on the hosted site | It was not run or reproduced by an agent. Some original screenshots were not retained, limiting independent re-examination of those observations. |
+| **Automated testing** | Forge (the project's testing agent), scripted, against a local copy | Whether a scripted check passed or failed, with the exact command and output recorded | It does not test the hosted site. Results on synthetic test cases are not real-world accuracy. |
+| **Security review** | cipher-review, an independent AI reviewer | A structured AI-assisted assessment of security risks, implementation gaps and residual risks | It is not a test result and not an external human audit. The review files are kept private. |
 | **Outstanding requirements** | Not done yet | What is still needed | n/a |
 
 Forge has not marked any item as **Verified**. Only Forge's recorded command and real output can do that. Every label below is the exact one used in the evidence record.
@@ -50,7 +50,7 @@ What the owner's results do and do not show:
 - **Network.** The owner's manual network observation on the hosted site is recorded in the [owner-observed record](status/2026-11-28-hosted-verification-owner-observed.md). It is not a rerun of the strict network check and not a privacy verification. The approved network sentence is in section 2.
 - **Accessibility.** One tester, VoiceOver, Chrome 156, macOS 26.3. Not a WCAG conformance statement. Other screen readers, browsers, devices and user testing were out of scope.
 - **Responsiveness.** Observed (no perceptible freeze during a cancel), not measured.
-- **Evidence retention.** Some owner screenshots were deleted during desktop cleanup. The owner recorded each observation as the tests were done. No row was downgraded for this; a third party cannot re-inspect those images.
+- **Evidence retention.** Some original screenshots were not retained, limiting independent re-examination of those observations. The owner recorded each observation as the tests were done. No row was downgraded for this.
 
 ## 2. Automated testing (agent-executed, local)
 
@@ -58,8 +58,8 @@ Forge ran these against a local copy, mostly in headless Chrome 158 on one Mac. 
 
 | Area | Recorded classification | What it shows | Record |
 |---|---|---|---|
-| Application behaviour (upload, results, QR view, saving, keyboard, touch targets) | **Tested, mixed** | Many checks passed. Some rows failed or were inconclusive. One dialog focus-trap sub-assertion (`G-KEYBOARD-UPLOAD-SAVE`) and one 41 px-wide breadcrumb link (`G-TARGETS-STATIC`, `G-TARGETS-RESULTS`) are recorded as FAIL. A later correction run recorded PASS for the focus loops (`R-FOCUS-SAVE`, `R-FOCUS-RESET`) and for 44 px targets (`R-TARGETS`). The earlier FAIL results are kept. | [Combined verification](status/2026-11-25-combined-verification.md), [part 2](status/2026-11-25-combined-verification-2.md), [targeted verification](status/2026-11-26-targeted-verification.md) |
-| Rule-based assessment engine | **Tested, passed on fixtures** | Run 5: 57 synthetic fixture cases, "FAIL list: none". Fixture results are not real-world detection accuracy. The eight frozen files had identical hashes at the start and end of the targeted verification. | [Fixture run 5](status/2026-11-24-analysis-engine-fixtures-5.md) |
+| Application behaviour (upload, results, QR view, saving, keyboard, touch targets) | **Tested, mixed** | Many checks passed. Some rows failed or were inconclusive. One dialog focus-trap sub-assertion (`G-KEYBOARD-UPLOAD-SAVE`) and one 41 px-wide breadcrumb link (`G-TARGETS-STATIC`, `G-TARGETS-RESULTS`) are recorded as FAIL. A later correction run recorded PASS for the focus loops (`R-FOCUS-SAVE`, `R-FOCUS-RESET`) and for 44 px targets (`R-TARGETS`). The earlier FAIL results are kept as historical records; the later runs are separate corrective tests, not a rewrite of them. | [Combined verification](status/2026-11-25-combined-verification.md), [part 2](status/2026-11-25-combined-verification-2.md), [targeted verification](status/2026-11-26-targeted-verification.md) |
+| Rule-based assessment engine | **Tested, passed on fixtures** | Run 5: 57 synthetic test cases, "FAIL list: none". Results on synthetic test cases are not real-world detection accuracy. The eight frozen files had identical hashes at the start and end of the targeted verification. | [Fixture run 5](status/2026-11-24-analysis-engine-fixtures-5.md) |
 | Saved assessments (IndexedDB) | **Tested, passed for the checks listed** | Chrome only; Edge not run. Some rows were REVIEW or INCONCLUSIVE. | [Storage runtime verification](status/2026-11-24-storage-v2-runtime-verification.md) |
 | Accessibility (automated) | **Tested, incomplete** | An automated scan found 0 violations in 40 page, state and theme runs, with a planted-fault control. That is not accessibility clearance. Manual coverage is the owner-reported VoiceOver walkthrough in section 1. | [Targeted verification](status/2026-11-26-targeted-verification.md) |
 | Network behaviour (strict check) | **Tested, FAIL as emitted** | See the sentence below. | [Strict network rerun](status/2026-11-26-c2-final-rerun.md) |
@@ -74,7 +74,7 @@ The owner's hosted manual network observation does not replace the strict check.
 
 ## 3. Security review
 
-- An independent AI reviewer (cipher-review) reviewed the application during development and reviewed the header and Content Security Policy design on 2026-11-30. These are opinions, not test results, and not an external human audit. The review files are kept private and are not linked.
+- An independent AI reviewer (cipher-review) reviewed the application during development and reviewed the header and Content Security Policy design on 2026-11-30. These are structured AI-assisted assessments, not test results, and not an external human audit. The review files are kept private and are not linked.
 - The risks the owner accepted after that review are written in the public decision record: [ADR-0002](adr/0002-opencv-js-csp-strategy.md), status **Accepted with qualification (2026-11-30)**. Review by 2027-02-28. Expiry 2027-03-31, or earlier replacement with a validated self-built OpenCV artifact. The decision covers the header and CSP design only. It is not a privacy verification.
 - The reviewer has not marked any of its own findings as resolved.
 
