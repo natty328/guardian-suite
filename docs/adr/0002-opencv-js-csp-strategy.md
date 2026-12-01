@@ -1,8 +1,8 @@
 # ADR-0002: Running OpenCV.js under a strict CSP
 
 - **Status:** Accepted with qualification (Natty, 2026-11-30). The qualification is the section "Acceptance and qualification (2026-11-30)" below and is part of the status: the acceptance cannot be quoted without it. The history sections keep the statuses they had when written (for example "Proposed" in Revisions 4 and 4.1); they are not rewritten.
-- **Date:** 2026-11-21 (amended 2026-11-22; revised again 2026-11-22 after the Opus architecture review, see Review history item 8; Revision 4 on 2026-11-25, item 9; Revision 4.1, a documentation reconciliation, on 2026-11-25, item 10; Revision 5, the acceptance qualification, on 2026-11-30, item 11)
-- **Author:** Cipher. **Review status (corrected 2026-11-30):** cipher-review reviewed Revision 4 (2026-11-25, findings F1 to F4), the Revision 4.1 corrections (Blocking: no), a 2026-11-26 correction batch for the header rules, and on 2026-11-30 the acceptance criteria of this ADR (Blocking: yes on two owner decisions, CR-1 and CR-2, since decided by Natty; see the qualification section). The 4.1 review did not cover the ADR body below "Revision 4.1". **Revision 5 (item 11) has not had its own cipher-review pass.** cipher-review has not marked any of its own findings resolved.
+- **Date:** 2026-11-21 (amended 2026-11-22; revised again 2026-11-22 after the Opus architecture review, see Review history item 8; Revision 4 on 2026-11-25, item 9; Revision 4.1, a documentation reconciliation, on 2026-11-25, item 10; Revision 5, the acceptance qualification, on 2026-11-30, item 11; Revision 6, public-deployment observations, on 2026-11-30, item 12)
+- **Author:** Cipher. **Review status (corrected 2026-11-30):** cipher-review reviewed Revision 4 (2026-11-25, findings F1 to F4), the Revision 4.1 corrections (Blocking: no), a 2026-11-26 correction batch for the header rules, and on 2026-11-30 the acceptance criteria of this ADR (Blocking: yes on two owner decisions, CR-1 and CR-2, since decided by Natty; see the qualification section). The 4.1 review did not cover the ADR body below "Revision 4.1". **Revision 5 (item 11) and Revision 6 (item 12) have not had their own cipher-review pass.** cipher-review has not marked any of its own findings resolved.
 - **Decision owner:** Natty
 
 > Nothing here is "verified." Only Forge's recorded evidence in docs/status/ can verify. This ADR is a security-architecture decision record, **not a privacy verification**, and no privacy claim may be made publicly because of it. Policy strings below are the proposed design; the hosted and local observations that bear on them are listed, with their evidence type, in the qualification section. Items still unconfirmed are labeled **[UNCONFIRMED]**.
@@ -26,11 +26,13 @@
 
 11. **Revision 5 (Cipher, 2026-11-30), under Natty's Gate 2 authorization:** records Natty's 2026-11-30 owner decisions (CR-1 and CR-2 risk acceptances, the Option 2 scope and expiry, F1, F2, and the change of status to "Accepted with qualification"). It adds the section "Acceptance and qualification (2026-11-30)", corrects stale review-status and "unconfirmed" statements in place (each marked "Revision 5"), and updates the "Approvals needed" list. It changes no policy string, rule or code. The original decision history and cipher-review's findings are preserved; no unmet, untested or partly tested criterion is marked as passed. It needs its own cipher-review pass.
 
+12. **Revision 6 (Cipher, 2026-11-30), under Natty's Step 5 authorization:** reconciles this ADR with the owner's public-deployment observations (signed-out, after Netlify "Make public", `main@ff29218`) and the previously accepted residual risks. It updates "production and public-visitor state not observed" to "observed by the owner on 2026-11-30 (scoped)" in the places that said so, records the Netlify platform HUD as a hosting-platform behaviour, and lists remaining owner decisions. It changes no policy string, rule, code, review date (2027-02-28), expiry (2027-03-31) or status, and upgrades no criterion. It needs its own cipher-review pass. See "Revision 6" after section 8.
+
 ## Acceptance and qualification (2026-11-30)
 
 **Status: Accepted with qualification (Natty, 2026-11-30).** Natty's decision, quoted from her chat message of 2026-11-30 as recorded by Orion: "I approve changing ADR-0002 from Proposed to Accepted with qualification." She added: "Preserve the original decision history and cipher-review's findings. Do not retrospectively mark unmet or untested criteria as passed."
 
-**What is accepted.** The header and CSP architecture only: partitioned per-path rules, no `/*` rule, `'unsafe-eval'` scoped to `/workers/opencv/*`, a separate OCR worker policy, as deployed from `main@60eedd8` on a private (access-controlled) Netlify deployment. All hosted evidence comes from that private deployment; the production and public-visitor state has not been observed. It rests on two kinds of evidence that must not be merged: owner-reported hosted observations (not agent-executed, not reproduced by the project's test tooling) and agent-executed local tests against a local model of Netlify. Neither is a Forge verification of the hosted site.
+**What is accepted.** The header and CSP architecture only: partitioned per-path rules, no `/*` rule, `'unsafe-eval'` scoped to `/workers/opencv/*`, a separate OCR worker policy, as deployed from `main@60eedd8` on a private (access-controlled) Netlify deployment. The hosted evidence in sections 4 to 6 comes from that private deployment. **Revision 6:** the production and public-visitor state was observed by the owner on 2026-11-30 (scoped), signed-out, at `main@ff29218`, a different revision from `main@60eedd8`; the scope and limits are in "Revision 6" after section 8. It rests on two kinds of evidence that must not be merged: owner-reported hosted observations (not agent-executed, not reproduced by the project's test tooling) and agent-executed local tests against a local model of Netlify. Neither is a Forge verification of the hosted site.
 
 **Review record.** The acceptance review is `2026-11-30-security-review-adr0002-acceptance.md` (security review by cipher-review, Sonnet, not test evidence; private, class C, referenced by name only and not linked). Its findings CR-1 to CR-9 are preserved unchanged in that file. It was "Blocking: yes" because of two owner decisions (CR-1, CR-2). Natty has made those decisions (sections 1 and 3). cipher-review has not re-run since, and nothing here marks a finding "resolved".
 
@@ -99,7 +101,7 @@ All are Low or Info in the review and stay open. No retest is requested by this 
 - The deployed `opencv.js` SHA-256 was not observed (see section 1).
 - For the page, scan, OpenCV-worker and OCR-worker responses only the CSP line was reported. Absence of the companion headers on the worker responses, the header count and the separator were not reported. One pasted block covered ten URLs.
 - The `simd-lstm` and plain `lstm` cores were not requested. H4 and H11 were not run. Firefox and Safari are not covered (Chrome is the required browser).
-- The hosted session ran with Netlify's authenticated private-preview toolbar present. The ADR's own rule says the privacy verification must not run on a page with the toolbar injected. The owner reported these observations as not a privacy verification, and the toolbar and Drawer configuration remain accepted by Natty with no CSP relaxation authorized. The public-visitor state is to be re-checked in the unauthenticated smoke test.
+- The hosted session ran with Netlify's authenticated private-preview toolbar present. The ADR's own rule says the privacy verification must not run on a page with the toolbar injected. The owner reported these observations as not a privacy verification, and the toolbar and Drawer configuration remain accepted by Natty with no CSP relaxation authorized. The public-visitor state is to be re-checked in the unauthenticated smoke test. **Revision 6:** observed by the owner on 2026-11-30 (scoped): no editing toolbar was visible, but Netlify's platform HUD is injected on public pages (see "Revision 6"). The rule above is therefore still not met for public pages. Natty (2026-11-30): "I accept the observed Netlify platform branding and HUD behaviour for v1.0.0. Do not weaken our CSP to accommodate it."
 - **Docs conflict (CR-9, to refresh):** this ADR (see "Background") and an independent reviewer's source notes read Netlify's documentation as saying a wildcard matches within a path segment. The owner's hosted observation shows a match at depths 2 and 3. The observation controls for the tested paths only. Cipher is to refresh the unconfirmed list in `knowledge/cipher/sources.md` (S20). Netlify's page was not re-read for Revision 5.
 
 ### 6. Criterion status
@@ -122,9 +124,9 @@ Taken from the 2026-11-30 acceptance review, adapted. Nothing is upgraded. Evide
 | 12 | Test 14 / H1: no page violations in normal use | agent-executed local; owner-reported hosted | Met |
 | 13 | Deployed `opencv.js` SHA-256 equals the pinned hash | none | Unmet (no evidence) |
 | 14 | H8b / S16: a CSP header on a script response does not break loading | agent-executed local; owner-reported hosted | Met |
-| 15 | Drawer / private-preview toolbar absent for the privacy verification | owner-reported hosted; owner-accepted risk | Not run (carried to the unauthenticated smoke test) |
+| 15 | Drawer / private-preview toolbar absent for the privacy verification (rule: no injected platform code during the privacy verification) | owner-reported hosted; owner-accepted risk | **Revision 6:** observed by the owner on 2026-11-30 (scoped). No editing toolbar visible. **Two separate points.** (1) The verification itself remains **Not run / Held** (status unchanged). (2) Its precondition (no injected platform code during a privacy verification) is **not met on public pages**, because Netlify's platform HUD is injected there (owner-observed 2026-11-30, scoped). Any later verification must record the injection. Natty's exact words (2026-11-30): "I accept the observed Netlify platform branding and HUD behaviour for v1.0.0. Do not weaken our CSP to accommodate it." That is a decision, not evidence. This is not a new verification result, acceptance decision or criterion upgrade. |
 | 16 | A cipher-review of the revision is recorded | prior reviews | Partially met (this Revision 5 text is not yet reviewed) |
-| 17 | H12 / network guard: zero external observations | agent-executed local; owner-reported hosted | Unmet as emitted: the Strict network FAIL continues |
+| 17 | H12 / network guard: zero external observations | agent-executed local; owner-reported hosted | Unmet as emitted: the Strict network FAIL continues. **Revision 6:** the owner's public-state observation (application requests limited to the site and `blob:` URLs) is manual and is not a rerun; it does not cover the platform HUD's external resource. Not upgraded |
 | 18 | Test 16: worker storage reach and Reset | config-derived; owner-reported hosted (app database removal only) | Not run (test 16 NOT RUN); residual accepted by Natty (section 3) |
 | 19 | Natty accepts the risk (CR-1) | owner-accepted risk | Unmet at review time; decided by Natty on 2026-11-30, accepted in her own words (CR-1 clarification), not the reworded text (a decision, not evidence) |
 | 20 | Scope of Option 2 | owner-accepted risk | Unmet at review time; decided by Natty on 2026-11-30 (a decision, not evidence) |
@@ -141,7 +143,56 @@ Taken from the 2026-11-30 acceptance review, adapted. Nothing is upgraded. Evide
 
 ### 8. Still needed
 
-A cipher-review pass of this Revision 5 text; Forge's per-deployment header confirmation; the unauthenticated production smoke test; refresh of the Netlify-wildcard entry in Cipher's sources (CR-9); the next security-architecture milestone for CR-2; the 2027-02-28 progress review; a replacement or new owner decision by 2027-03-31.
+A cipher-review pass of this Revision 5 text; Forge's per-deployment header confirmation; the unauthenticated production smoke test; refresh of the Netlify-wildcard entry in Cipher's sources (CR-9); the next security-architecture milestone for CR-2; the 2027-02-28 progress review; a replacement or new owner decision by 2027-03-31. **Revision 6 status (2026-11-30):** the unauthenticated production smoke test was observed by the owner (scoped, see "Revision 6"). That is an owner observation, not a Forge run: Forge's per-deployment header confirmation, the hosted `opencv.js` hash (criterion 13) and a full-line header comparison are still needed. Everything else in this list is unchanged.
+
+## Revision 6 (2026-11-30): public-deployment observations
+
+Authorized by Natty on 2026-11-30 (Step 5, as relayed by Orion): reconcile this ADR with the completed hosted observations and the previously accepted risks, name any remaining owner decision, preserve the review deadline and the Option 2 expiry, and introduce no new architectural change. Nothing here is a Forge verification, a privacy verification, or a review.
+
+### What was observed (owner-observed, 2026-11-30, signed-out, after Netlify "Make public", `main@ff29218`)
+
+Not agent-executed and not reproduced by the project's tooling. The owner reported the CSP values as expected; the full lines were not pasted, so there was **no character-level comparison** with the spec.
+
+- The production URL and the permalink are public (HTTP 200, expected CSP).
+- The OpenCV worker carries the expected CSP including `'unsafe-eval'`; its console is empty.
+- COOP and CORP are `same-origin`.
+- The practice example completes.
+- Application requests are limited to the site and `blob:` URLs.
+- No editing toolbar is visible.
+- Netlify's platform HUD (`hud?variant=public`, host `app.netlify.com`) is injected on public pages (see below).
+- The unmatched 404 route shows the "Powered by Netlify" badge and has no custom CSP. This is the already accepted F2 risk (section 4), not a new finding.
+
+### The platform HUD: a hosting-platform behaviour
+
+The HUD is injected by Netlify's platform, not by application code and not by anything in `netlify.toml` or `public/`. It is recorded as a hosting-platform behaviour, distinct from the application.
+
+- **On CSP-protected pages** its inline style and inline script were blocked by the app CSP (`style-src 'self'`, `script-src 'self'`). That is the CSP doing what it was designed to do. **The external HUD resource (host `app.netlify.com`) may still load; this was not established either way.**
+- **Not generalized.** The blocking was observed on CSP-protected pages. It is **not** extended to the unmatched 404 route, which has no custom CSP (accepted F2 risk), and it is not claimed for any other path that has no rule.
+- No CSP relaxation is authorized or proposed. Natty's exact words (2026-11-30): "I accept the observed Netlify platform branding and HUD behaviour for v1.0.0. Do not weaken our CSP to accommodate it." That acceptance is a decision, not evidence, and it does not make the HUD part of the application.
+
+### What this changes and what it does not
+
+| Item | Effect |
+|---|---|
+| "Production and public-visitor state not observed" (qualification intro, section 5, section 8) | Updated to "observed by the owner on 2026-11-30 (scoped)". Scope: the bullets above, one revision (`main@ff29218`), signed-out, one owner session. |
+| Criterion 15 (no injected platform code for the privacy verification) | The verification itself remains **Not run / Held**. Its precondition is **not met on public pages** because of the HUD. Not a new verification result, acceptance decision or criterion upgrade. See the table row. |
+| Criteria 1 to 4, 6, 10, 12, 14 | Unchanged. The public observation is consistent with them but is owner-reported, covers CSP lines only without a character comparison, and is at a different revision than the one named in "What is accepted". No row is moved to a higher status. |
+| Criterion 13 (hosted `opencv.js` hash) | Still **Unmet (no evidence)**. |
+| Criterion 17 and the Strict network FAIL | Unchanged. A manual "site and `blob:` only" observation is not a network-guard rerun, and it excludes the HUD resource by attribution, not by measurement. |
+| Criterion 18, test 16, CR-2 | Unchanged: NOT RUN, accepted residual, no erasure claim. |
+| Review date 2027-02-28; expiry 2027-03-31 | Unchanged. |
+| Status | Unchanged: Accepted with qualification. |
+
+**Revision difference.** "What is accepted" names `main@60eedd8`; the public observations were at `main@ff29218`. This ADR did not compare the header configuration of the two revisions. If `netlify.toml` or the worker layout differ, the "Material change" rule in section 2 applies. Forge's per-deployment header confirmation (section 7) is the control; until it is recorded for `ff29218`, that deployment's header state is not confirmed.
+
+**Public claims.** Nothing here supports a public privacy claim. P1b and P12 stay held.
+
+### Remaining owner decisions
+
+1. **Privacy verification under the HUD (criterion 15, and criterion 17 attribution).** Natty accepted the HUD for v1.0.0 (her exact words are quoted above), but no recorded decision says how a future privacy or network verification may treat it: (a) keep the rule (no injected platform code), which cannot be met on the public Netlify deployment, so P1b and P12 stay held; or (b) allow Forge to run it with the HUD present and record any request to the platform host separately, labelled as platform-attributed and never counted as a pass. Natty's choice.
+2. **Past approvals not recorded in her words** (Approvals needed list, still unticked): Atlas adding the header rules to the deployed configuration, vendoring the binary, and the deploy or Netlify connection. Natty either confirms each in her own words for the record, or they stay unticked as history. They do not change the Accepted with qualification status.
+
+Not owner decisions, listed so they are not lost: a cipher-review pass of Revisions 5 and 6; Forge's header confirmation for `ff29218`; the hosted `opencv.js` hash; the Netlify-wildcard source refresh (CR-9); the next security-architecture milestone for CR-2; the 2027-02-28 progress review. The status stays "Accepted with qualification" until 2027-03-31 or a validated self-built OpenCV, by Natty's own conditions in section 2.
 
 ## Revision 4 (2026-11-25): Option 2 with safeguards
 

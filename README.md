@@ -7,7 +7,7 @@
 
 A little more confidence in your digital world.
 
-<p align="center"><strong>Computer Vision Edition</strong> (v1.0.0, <strong>Planned</strong>; not yet published)</p>
+<p align="center"><strong>Guardian Suite — Computer Vision Edition</strong> · v1.0.0 · Initial public academic MVP</p>
 
 <p align="center">
   <img src="docs/assets/readme/badges/opencv-js.svg" alt="OpenCV.js" height="28">
@@ -22,8 +22,10 @@ A little more confidence in your digital world.
   <a href="docs/assignment/README.md">Academic evaluation guide</a> ·
   <a href="docs/verification.md">Verification overview</a> ·
   <a href="docs/README.md">Documentation</a><br>
-  Live site: available after public launch.
+  Live site: <a href="https://guardian-suite.netlify.app">guardian-suite.netlify.app</a>
 </p>
+
+**Release and availability.** Version v1.0.0, Guardian Suite — Computer Vision Edition, an initial public academic MVP. The site is publicly available at https://guardian-suite.netlify.app and the repository at https://github.com/natty328/guardian-suite. Each deployment of the site, with its post-deployment header check, is recorded in [docs/status/](docs/status/). Results apply only to the revision named in each record. Release tags are listed on the repository's [releases page](https://github.com/natty328/guardian-suite/releases). The application's internal version string (`0.0.0-skeleton`) is kept for v1.0.0 by owner decision on 2026-11-30; the public release designation is v1.0.0. Internal versioning and storage compatibility improvements are deferred to future development. See the [CHANGELOG](CHANGELOG.md).
 
 Guardian Suite is a growing set of browser-based digital safety tools. Its mission:
 
@@ -43,7 +45,7 @@ Guardian Suite is also a cybersecurity and engineering portfolio project. It was
 
 | If you are... | Start with | Then |
 |---|---|---|
-| **Someone who wants to check a screenshot** | [What ScamShield does](#what-scamshield-does). The live site is available after public launch. | [How ScamShield works](#how-scamshield-works), [known limitations](#known-limitations) |
+| **Someone who wants to check a screenshot** | [What ScamShield does](#what-scamshield-does), then the [live site](https://guardian-suite.netlify.app). | [How ScamShield works](#how-scamshield-works), [known limitations](#known-limitations) |
 | **A technical reviewer** | [How ScamShield works](#how-scamshield-works) and the [architecture notes](docs/architecture/) | [Decision records](docs/adr/), [security policy](SECURITY.md), [verification overview](docs/verification.md) |
 | **A prospective employer or recruiter** | [Human-led, AI-assisted engineering](#human-led-ai-assisted-engineering) and the [engineering philosophy](docs/engineering-philosophy.md) | [Verification at a glance](#verification-at-a-glance), [limitations](docs/limitations.md), [the creator](#creator--project-lead) |
 | **An academic evaluator** | [Academic evaluation guide](docs/assignment/README.md) | [Requirements checklist](docs/assignment/requirements-checklist.md), [grader walkthrough](docs/assignment/README.md#grader-walkthrough-about-10-minutes-desktop-chrome), [verification overview](docs/verification.md) |
@@ -148,7 +150,7 @@ Status: **Tested**; results are mixed. The diagram shows the design. It makes no
 
 Other implementation notes:
 
-- A static site with no backend ([ADR-0001](docs/adr/0001-scamshield-mvp-architecture.md), Accepted). Planned hosting is Netlify.
+- A static site with no backend ([ADR-0001](docs/adr/0001-scamshield-mvp-architecture.md), Accepted). Hosted on Netlify at https://guardian-suite.netlify.app.
 - OpenCV.js tracks every `cv.Mat` it creates and deletes it in a `finally` path. This is from reading the code, not a measured memory result.
 - Saved assessments go to the browser's IndexedDB (database `scamshield`, store `savedResults`) only when you choose Save. Reset removes saved assessments and keeps the appearance preference.
 - The assessment engine (`public/js/analysis/`) is frozen: eight files whose SHA-256 hashes are checked at the start and end of each milestone.
@@ -174,9 +176,10 @@ These are design rules and recorded results, not guarantees.
 Detail, classifications and links: [verification overview](docs/verification.md).
 
 - **Manual hosted testing (owner-performed).** On 2026-11-28 and 2026-11-30 the project owner manually tested a private test deployment in Chrome (revision `main@60eedd8`). Of 91 checklist rows, 80 are recorded as owner-reported passes, 6 as observations, 4 as owner decisions and 1 as not run. No agent ran a hosted test, and these results were not independently reproduced.
+- **Signed-out check of the public site (owner-observed).** On 2026-11-30 the project owner checked the public site, signed out of Netlify, at revision `ff29218` (before the v1.0.0 release commit). The pages loaded publicly. The practice example completed with "Strong warning signs". The application's own requests were limited to the site and `blob:` addresses. Netlify's platform HUD request (to `app.netlify.com`) also appeared. On the pages that carry the app's Content Security Policy, the HUD's inline style and script were blocked by that policy (the HUD file itself may still load). No Netlify editing toolbar was visible. The unmatched missing-page address showed Netlify's "Powered by Netlify" badge and does not carry the custom policy (an accepted residual risk). This is an owner observation, not an agent test, and not a privacy verification. Record: [owner-observed smoke test](docs/status/2026-11-30-public-smoke-test-owner-observed.md).
 - **Automated testing (agent-executed, local).** Forge, the project's testing agent, ran scripted checks against a local copy. Results are mixed, and the failures are recorded. Some earlier failures were followed by separate corrective checks that recorded passes; the earlier results are kept as historical records. Rule-engine run 5 used 57 synthetic test cases with "FAIL list: none"; that is not real-world detection accuracy. An automated accessibility scan found 0 violations in 40 runs; that is not accessibility clearance.
 - **Security review.** An independent AI reviewer (not an external human audit) reviewed the header design. The result is a structured AI-assisted assessment of security risks, implementation gaps and residual risks. It is not a test result, and the review files are kept private. The risks the owner accepted are described in [ADR-0002](docs/adr/0002-opencv-js-csp-strategy.md).
-- **Still outstanding.** The strict network check is FAIL. The file hash of the OpenCV.js copy actually served has not been observed. Headers must be re-checked after every deployment. A check as an unauthenticated public visitor is still to be done. Induced storage-failure messages were not run on the hosted site.
+- **Still outstanding.** The strict network check is FAIL. The file hash of the OpenCV.js copy actually served has not been observed. Headers must be re-checked after every deployment. The signed-out check above covers revision `ff29218` only. Each deployment, with its post-deployment header check, is recorded in [docs/status/](docs/status/); results apply only to the revision named in each record. Induced storage-failure messages were not run on the hosted site.
 
 Forge has not marked any item as verified. The linked evidence records use the exact classifications shown there.
 
@@ -188,7 +191,8 @@ The full list, with links, is in [docs/limitations.md](docs/limitations.md). In 
 - The strict network check result is FAIL, and the hosted manual network observation is not a privacy verification.
 - Reset app data deletes the app's own saved assessments. It is not designed to securely erase all traces. Whether third-party worker code could create other browser storage is **not tested** (test 16 was not run; the owner accepted this as a time-limited risk).
 - The OpenCV.js file had its identity checked earlier against the official upstream OpenCV.js 5.1.0 release; this record does not re-establish that. Its build provenance has not been independently established, and its internal behavior has not been independently audited by this project.
-- An unmatched missing-page address carries the host's own headers only, with no custom security headers (owner-accepted). Wildcard header coverage was observed only for the tested paths.
+- An unmatched missing-page address carries the host's own headers only, with no custom security headers (owner-accepted). On the public site it also shows Netlify's "Powered by Netlify" badge. Wildcard header coverage was observed only for the tested paths.
+- Hosting platform branding and HUD (owner-accepted for v1.0.0; no policy relaxation). The host adds a small platform HUD request (`app.netlify.com`) on the public site. On pages that carry the app's Content Security Policy, the owner observed its inline style and script blocked by that policy; this was not observed for the unmatched missing-page address, which does not carry the policy. This was observed on revision `ff29218` only; later revisions are covered only by the records in [docs/status/](docs/status/).
 - Accessibility: one tester, VoiceOver, Chrome 156, macOS 26.3. This is not a WCAG conformance statement. The design **targets** WCAG 2.2 AA.
 - Unreadable saved records can be removed only by Reset app data in v1. Removal of unreadable saved records without losing valid saved assessments (decision reference: Q4 Option B) is required before a full product release.
 - Results on synthetic test cases are not real-world accuracy.
@@ -269,7 +273,7 @@ There is no build step and no package manager. The app is the static files in `p
    python3 -m http.server 8080 --bind 127.0.0.1 --directory public
    ```
 2. Open `http://127.0.0.1:8080/index.html` in a current desktop Chrome. Chrome 158 is the browser the recorded local tests used. No other browser has been tested.
-3. A plain static server does not apply the header rules in `netlify.toml`, so it does not reproduce the planned hosting setup.
+3. A plain static server does not apply the header rules in `netlify.toml`, so it does not reproduce the hosted setup.
 
 The OpenCV.js and Tesseract.js files the app needs are under `public/vendor/`. Their licences are in the [third-party notices](THIRD-PARTY-NOTICES.md).
 
@@ -277,7 +281,7 @@ The OpenCV.js and Tesseract.js files the app needs are under `public/vendor/`. T
 
 | Version | Name | Status |
 |---|---|---|
-| v1.0.0 | Computer Vision Edition | **Planned**; not yet published. |
+| v1.0.0 | Computer Vision Edition (initial public academic MVP) | Dated record: on 2026-11-30 the owner checked the public site, signed out, at revision `ff29218` (before the v1.0.0 release commit): **Implemented** (owner-observed, not Verified). Each deployment and its post-deployment header check: recorded in [docs/status/](docs/status/). Release tags: see the [releases page](https://github.com/natty328/guardian-suite/releases). |
 | v1.x | Compatible improvements and maintenance releases | **Planned**. |
 | v2.0.0 | Capstone Edition | **Planned**. The time-limited exception for the OpenCV.js file does not transfer to it. |
 
@@ -302,7 +306,7 @@ Professor: Dr. Ernesto Lee. Acknowledgment of a teacher or course is not endorse
 
 ## Contributing and security
 
-Feedback and issues are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md). Do not describe an unfixed vulnerability in a public issue.
+Feedback and issues are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). To report a vulnerability, see [SECURITY.md](SECURITY.md); GitHub private vulnerability reporting is enabled (a full report submission has not been tested). Do not describe an unfixed vulnerability in a public issue.
 
 ## Rights and notices
 

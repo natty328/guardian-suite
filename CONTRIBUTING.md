@@ -30,7 +30,7 @@ Never post real messages, screenshots, credentials, authentication codes, person
 
 ## Security or privacy concerns
 
-Do not describe an unfixed vulnerability in a public issue. See [SECURITY.md](SECURITY.md). The private reporting channel there is being enabled; confirm before use.
+Do not describe an unfixed vulnerability in a public issue. See [SECURITY.md](SECURITY.md). GitHub private vulnerability reporting is enabled for this repository (the "Report a vulnerability" button on the Security page); a full report submission has not been tested.
 
 ## Accessibility feedback
 

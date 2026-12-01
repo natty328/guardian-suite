@@ -3,5 +3,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security or privacy concern privately
-    url: https://github.com/Natty328/guardian-suite/blob/main/SECURITY.md
-    about: Do not describe an unfixed vulnerability in a public issue. The private reporting channel is being enabled; confirm before use. Read SECURITY.md first.
+    url: https://github.com/natty328/guardian-suite/blob/main/SECURITY.md
+    about: Do not describe an unfixed vulnerability in a public issue. Private vulnerability reporting is enabled; use the "Report a vulnerability" button on the Security page. Read SECURITY.md first.

@@ -17,7 +17,7 @@ These are suggested reading paths through the existing folders.
 
 | If you are... | Start here |
 |---|---|
-| A user | [README: what ScamShield does](../README.md#what-scamshield-does), [limitations](limitations.md) |
+| A user | [Live site](https://guardian-suite.netlify.app), [README: what ScamShield does](../README.md#what-scamshield-does), [limitations](limitations.md) |
 | An academic evaluator | [Academic evaluation guide](assignment/README.md) |
 | A technical reviewer | [Architecture](architecture/), [ADRs](adr/), [storage](storage/inventory.md), [verification overview](verification.md) |
 | A prospective employer or recruiter | [Engineering philosophy](engineering-philosophy.md), [verification overview](verification.md), [limitations](limitations.md) |
@@ -28,7 +28,7 @@ These are suggested reading paths through the existing folders.
 
 | Item | What is in it |
 |---|---|
-| [verification.md](verification.md) | Plain-language overview of manual hosted testing, automated testing, security review and what is still outstanding. |
+| [verification.md](verification.md) | Plain-language overview of manual hosted testing (including the owner-observed signed-out smoke test of the public site), automated testing, security review and what is still outstanding. |
 | [limitations.md](limitations.md) | Recorded limitations, accepted risks and deferred items. |
 | [engineering-philosophy.md](engineering-philosophy.md) | The human-led, AI-assisted approach, the team and how decisions are made. |
 | [adr/](adr/) | Architecture decision records. ADR-0001 is Accepted. ADR-0002 (header and CSP design for OpenCV.js) is **Accepted with qualification (2026-11-30)**; the qualification is part of the status. |

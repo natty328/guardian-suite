@@ -10,7 +10,7 @@ Guardian Suite has four different kinds of checking. They are kept apart on purp
 
 | Kind | Who did it | What it can show | What it cannot show |
 |---|---|---|---|
-| **Manual hosted testing** | The project owner, manually tested in Chrome on a private test deployment | What a person saw on the hosted site | It was not run or reproduced by an agent. Some original screenshots were not retained, limiting independent re-examination of those observations. |
+| **Manual hosted testing** | The project owner, manually tested in Chrome on a private test deployment, and later a signed-out smoke test of the public site | What a person saw on the hosted site | It was not run or reproduced by an agent. Some original screenshots were not retained, limiting independent re-examination of those observations. |
 | **Automated testing** | Forge (the project's testing agent), scripted, against a local copy | Whether a scripted check passed or failed, with the exact command and output recorded | It does not test the hosted site. Results on synthetic test cases are not real-world accuracy. |
 | **Security review** | cipher-review, an independent AI reviewer | A structured AI-assisted assessment of security risks, implementation gaps and residual risks | It is not a test result and not an external human audit. The review files are kept private. |
 | **Outstanding requirements** | Not done yet | What is still needed | n/a |
@@ -46,11 +46,28 @@ Final tally of the 91 checklist rows:
 What the owner's results do and do not show:
 
 - **Header rules on tested paths.** The expected header sets were observed on the tested pages, scripts, both workers and assets. Coverage for nested paths was observed at depths two and three on the tested paths only; it is not extended to untested paths.
+- **Signed-in versus signed-out.** In the private deployment sessions the host's private-preview toolbar appeared for the signed-in owner (rows 5.4 and 5.5). In the later signed-out check of the public site no Netlify editing toolbar was visible (section 1a).
 - **Missing pages.** An unmatched missing-page address carried the host's own headers only, with no custom security headers (owner-accepted risk). A missing nested file showed an unstyled error page (cosmetic, owner-accepted). This does not show that every missing-page response gets the intended headers.
 - **Network.** The owner's manual network observation on the hosted site is recorded in the [owner-observed record](status/2026-11-28-hosted-verification-owner-observed.md). It is not a rerun of the strict network check and not a privacy verification. The approved network sentence is in section 2.
 - **Accessibility.** One tester, VoiceOver, Chrome 156, macOS 26.3. Not a WCAG conformance statement. Other screen readers, browsers, devices and user testing were out of scope.
 - **Responsiveness.** Observed (no perceptible freeze during a cancel), not measured.
 - **Evidence retention.** Some original screenshots were not retained, limiting independent re-examination of those observations. The owner recorded each observation as the tests were done. No row was downgraded for this.
+
+### 1a. Signed-out smoke test of the public site (owner-observed, 2026-11-30)
+
+- **What was checked:** the public site at https://guardian-suite.netlify.app, signed out of Netlify, serving revision `main@ff29218` (before the v1.0.0 release commit). The release revision (the v1.0.0 commit) was **not** part of this check. Each deployment of the site, with its post-deployment header check, is recorded in [docs/status/](status/); results apply only to the revision named in each record.
+- **Record:** [public smoke test, owner-observed](status/2026-11-30-public-smoke-test-owner-observed.md). These are owner observations. Forge ran no command, test or request against the hosted site and cannot verify them. Nothing here is marked Verified.
+- **What the owner observed:**
+  - The pages load publicly.
+  - The practice example completes, with the headline "Strong warning signs".
+  - The application's requests were limited to the site itself and `blob:` addresses.
+  - Netlify's platform HUD request (`app.netlify.com`) also appears.
+  - On pages that carry the app's Content Security Policy, the HUD's inline style and script were blocked by that policy. The HUD resource itself may still load.
+  - No Netlify editing toolbar is visible.
+  - The unmatched missing-page address shows the "Powered by Netlify" badge and does not get the custom Content Security Policy (the accepted F2 residual risk). The HUD blocking above was not observed or claimed for this address.
+- **Owner decision:** the owner accepts the platform branding and HUD behaviour for v1.0.0. The Content Security Policy was not relaxed.
+- **What this does not show:** it is not a rerun of the strict network check, not a privacy verification and not a header check of the release revision. The approved network sentence in section 2 and the hold on items P1b and P12 are unchanged.
+- **Private vulnerability reporting:** the owner confirmed that it is enabled and that the "Report a vulnerability" entry point is visible signed out. No report was submitted, so end-to-end submission is not tested. See [SECURITY.md](../SECURITY.md).
 
 ## 2. Automated testing (agent-executed, local)
 
@@ -84,7 +101,8 @@ The owner's hosted manual network observation does not replace the strict check.
 |---|---|
 | Observe the hash of the OpenCV.js file as actually served by the hosted site | The upstream file was checked earlier; the deployed copy's hash was not observed. |
 | Re-check the deployed security headers after every deployment | Required by the owner's decision. A header set is not assumed from the configuration file. |
-| Check the site as an unauthenticated public visitor | The private-preview toolbar and its two CSP messages appeared for the signed-in owner. The public-visitor state is not established. |
+| Check the site as an unauthenticated public visitor | Done once, as an owner-observed smoke test on revision `ff29218` (section 1a). Not an agent test. That record covers revision `ff29218` only. |
+| Record each deployment and check it | Each deployment of the site, with its post-deployment header check, is recorded in [docs/status/](status/). Results apply only to the revision named in each record. The headers must be re-checked after every deployment. |
 | Strict network check | Still FAIL as emitted. Any change to how start-up rows from Chrome itself are classified is deferred until after v1 and needs the owner's approval. |
 | Worker storage coverage and Reset behavior (test 16) | Test 16 was not run. No comprehensive storage-erasure claim is made. Planned for the next security architecture milestone. |
 | Storage-failure messages on the hosted site (8.12) | Not run. Local evidence is a local model, not hosted. |
